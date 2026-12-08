@@ -17,14 +17,14 @@ const scores = {
 };
 
 const names = {
-  y2k: "💿 Y2K",
-  streetwear: "🖤 Streetwear",
-  casual: "👖 Casual",
-  chic: "🤍 Chic",
-  elegant: "✨ Elegant",
-  sporty: "🏃 Sporty",
-  minimalist: "🌿 Minimalist",
-  preppy: "🎀 Preppy"
+  y2k: " Y2K",
+  streetwear: " Streetwear",
+  casual: " Casual",
+  chic: "Chic",
+  elegant: " Elegant",
+  sporty: "Sporty",
+  minimalist: "Minimalist",
+  preppy: "Preppy"
 };
 
 const descriptions = {
@@ -76,47 +76,47 @@ function createQuestions() {
 
     outfitAnswers: {
       child: [
-        ["casual", "🌈 Colourful T-shirt, comfy jeans & sneakers"],
-        ["sporty", "🏃 Joggers, sweatshirt & trainers"],
-        ["preppy", "🎀 Polo shirt, shorts & sneakers"],
-        ["elegant", "✨ Cardigan, comfortable trousers & flats"]
+        ["casual", "Colourful T-shirt, comfy jeans & sneakers"],
+        ["sporty", " Joggers, sweatshirt & trainers"],
+        ["preppy", " Polo shirt, shorts & sneakers"],
+        ["elegant", " Cardigan, comfortable trousers & flats"]
       ],
 
       teen: [
-        ["casual", "👖 Straight-leg jeans, T-shirt & sneakers"],
-        ["streetwear", "🖤 Oversized hoodie, cargos & sneakers"],
-        ["preppy", "🎀 Knit sweater, trousers & loafers"],
-        ["elegant", "✨ Button-up shirt, trousers & loafers"]
+        ["casual", " Straight-leg jeans, T-shirt & sneakers"],
+        ["streetwear", " Oversized hoodie, cargos & sneakers"],
+        ["preppy", "Knit sweater, trousers & loafers"],
+        ["elegant", " Button-up shirt, trousers & loafers"]
       ],
 
       adult: [
-        ["y2k", "💿 Baggy jeans, fitted top & chunky sneakers"],
-        ["streetwear", "🖤 Oversized hoodie, cargos & sneakers"],
-        ["casual", "👖 Jorts, fitted top & Converse"],
-        ["elegant", "✨ Flowy trousers, structured top & clean shoes"]
+        ["y2k", " Baggy jeans, fitted top & chunky sneakers"],
+        ["streetwear", "Oversized hoodie, cargos & sneakers"],
+        ["casual", "Jorts, fitted top & Converse"],
+        ["elegant", " Flowy trousers, structured top & clean shoes"]
       ]
     },
 
     accessoryAnswers: {
       child: [
-        ["casual", "🌈 Colourful backpack"],
-        ["sporty", "🏃 Sports watch"],
-        ["preppy", "🎀 Fun hair accessory or cap"],
-        ["y2k", "💿 Colourful bracelet or fun sunglasses"]
+        ["casual", " Colourful backpack"],
+        ["sporty", "Sports watch"],
+        ["preppy", "Fun hair accessory or cap"],
+        ["y2k", " Colourful bracelet or fun sunglasses"]
       ],
 
       teen: [
-        ["streetwear", "🖤 Crossbody bag & cap"],
-        ["casual", "🎒 Canvas tote bag"],
-        ["preppy", "🎀 Simple watch & classic bag"],
-        ["elegant", "✨ Simple necklace or bracelet"]
+        ["streetwear", " Crossbody bag & cap"],
+        ["casual", " Canvas tote bag"],
+        ["preppy", " Simple watch & classic bag"],
+        ["elegant", " Simple necklace or bracelet"]
       ],
 
       adult: [
-        ["y2k", "💿 Silver chain belt & statement accessories"],
-        ["streetwear", "🖤 Crossbody bag & cap"],
-        ["chic", "🤍 Minimal gold jewellery"],
-        ["elegant", "✨ Elegant watch & delicate jewellery"]
+        ["y2k", " Silver chain belt & statement accessories"],
+        ["streetwear", " Crossbody bag & cap"],
+        ["chic", " Minimal gold jewellery"],
+        ["elegant", " Elegant watch & delicate jewellery"]
       ]
     },
 
@@ -147,76 +147,76 @@ function createQuestions() {
 
     jacketAnswers: {
       child: [
-        ["casual", "🧥 Colourful zip-up jacket"],
-        ["sporty", "🏃 Lightweight sports jacket"],
-        ["streetwear", "🖤 Oversized sweatshirt jacket"],
-        ["preppy", "🎒 Classic cardigan"]
+        ["casual", "Colourful zip-up jacket"],
+        ["sporty", "Lightweight sports jacket"],
+        ["streetwear", " Oversized sweatshirt jacket"],
+        ["preppy", "Classic cardigan"]
       ],
 
       teen: [
-        ["casual", "👖 Denim jacket"],
-        ["streetwear", "🖤 Oversized bomber jacket"],
-        ["preppy", "🎀 Varsity jacket"],
-        ["elegant", "✨ Structured blazer"]
+        ["casual", " Denim jacket"],
+        ["streetwear", "Oversized bomber jacket"],
+        ["preppy", " Varsity jacket"],
+        ["elegant", " Structured blazer"]
       ],
 
       adult: [
-        ["y2k", "💿 Cropped denim jacket"],
-        ["streetwear", "🖤 Oversized leather bomber jacket"],
-        ["chic", "🤍 Tailored blazer"],
-        ["elegant", "✨ Classic structured jacket"]
+        ["y2k", " Cropped denim jacket"],
+        ["streetwear", " Oversized leather bomber jacket"],
+        ["chic", " Tailored blazer"],
+        ["elegant", " Classic structured jacket"]
       ]
     },
 
     colourAnswers: {
       child: [
-        ["y2k", "🌈 Bright pink, blue, purple & colourful shades"],
-        ["sporty", "🏃 Blue, red, black & white"],
-        ["casual", "👕 Denim, green, blue & yellow"],
-        ["preppy", "🎀 Navy, white, light blue & pastel"]
+        ["y2k", "Bright pink, blue, purple & colourful shades"],
+        ["sporty", " Blue, red, black & white"],
+        ["casual", " Denim, green, blue & yellow"],
+        ["preppy", " Navy, white, light blue & pastel"]
       ],
 
       teen: [
-        ["streetwear", "🖤 Black, grey & dark green"],
-        ["casual", "👖 Denim, white, beige & blue"],
-        ["preppy", "🎀 Navy, white, burgundy & pastel"],
-        ["elegant", "✨ Cream, navy, brown & neutral tones"]
+        ["streetwear", "Black, grey & dark green"],
+        ["casual", "Denim, white, beige & blue"],
+        ["preppy", " Navy, white, burgundy & pastel"],
+        ["elegant", "Cream, navy, brown & neutral tones"]
       ],
 
       adult: [
-        ["y2k", "💿 Pink, silver, denim & black"],
-        ["streetwear", "🖤 Black, grey & dark green"],
-        ["chic", "🤍 Cream, beige & white"],
-        ["elegant", "✨ Black, cream, navy & neutral tones"],
-        ["preppy", "🎀 Navy, white, burgundy & pastel"],
-        ["minimalist", "🌿 White, beige, grey & soft earth tones"]
+        ["y2k", " Pink, silver, denim & black"],
+        ["streetwear", " Black, grey & dark green"],
+        ["chic", "Cream, beige & white"],
+        ["elegant", " Black, cream, navy & neutral tones"],
+        ["preppy", "Navy, white, burgundy & pastel"],
+        ["minimalist", "White, beige, grey & soft earth tones"]
       ]
     },
 
     priorityAnswers: {
       child: [
-        ["casual", "😊 Being comfortable"],
-        ["sporty", "🏃 Being able to move around easily"],
-        ["y2k", "🌈 Wearing fun and colourful clothes"],
-        ["preppy", "🎒 Looking neat and put-together"]
+        ["casual", " Being comfortable"],
+        ["sporty", " Being able to move around easily"],
+        ["y2k", " Wearing fun and colourful clothes"],
+        ["preppy", " Looking neat and put-together"]
       ],
 
       teen: [
-        ["streetwear", "🖤 Making a statement"],
-        ["casual", "😊 Feeling comfortable"],
-        ["preppy", "🎀 Looking neat and coordinated"],
-        ["elegant", "✨ Looking polished"]
+        ["streetwear", " Making a statement"],
+        ["casual", " Feeling comfortable"],
+        ["preppy", " Looking neat and coordinated"],
+        ["elegant", " Looking polished"]
       ],
 
       adult: [
-        ["y2k", "💿 Looking unique & trendy"],
-        ["streetwear", "🖤 Making a statement"],
-        ["casual", "😊 Feeling comfortable"],
-        ["chic", "🤍 Looking polished"],
-        ["elegant", "✨ Looking sophisticated"],
-        ["minimalist", "🌿 Keeping things simple"],
-        ["sporty", "🏃 Being comfortable and active"],
-        ["preppy", "🎀 Looking neat and put-together"]
+        ["y2k", " Looking unique & trendy"],
+        ["streetwear", " Making a statement"],
+        ["casual", " Feeling comfortable"],
+        ["chic", " Looking polished"],
+        ["elegant", " Looking sophisticated"],
+        ["minimalist", " Keeping things simple"],
+        ["sporty", " Being comfortable and active"],
+        ["preppy", "Looking neat and put-together"]
       ]
     }
   };
