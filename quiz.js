@@ -350,16 +350,31 @@ async function showResult() {
     }
 
     // Sort styles from highest percentage to lowest
-    const sorted =
-      Object.entries(profile)
-        .sort((a, b) => b[1] - a[1]);
+    
+// Find the highest-scoring style
+const sorted = Object.entries(profile)
+  .sort((a, b) => b[1] - a[1]);
 
 const first = sorted[0];
-const second = sorted[1];
 
-const hasSecondStyle =
-  second && Number(second[1]) > 0;
+// Save only the winning style for Digital Closet
+localStorage.setItem("userStyle", first[0]);
+localStorage.setItem("userStyleDescription", description);
 
+// Remove any previously saved second style
+localStorage.removeItem("userSecondStyle");
+localStorage.removeItem("userSecondStylePercent");
+localStorage.removeItem("userStylePercent");
+
+// Display ONE winning style
+document.getElementById("styleName").textContent =
+  names[first[0]];
+
+document.getElementById("styleDescriptionResult").textContent =
+  descriptions[first[0]];
+
+// Remove the percentage cards
+document.getElementById("styleCards").innerHTML = "";
 
 // Save AI style profile for Digital Closet
 
