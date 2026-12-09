@@ -352,6 +352,13 @@ button:hover {
   border: none;
   border-radius: 8px;
   font-size: 16px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.form-group input::placeholder {
+  color: #b5b5b5;
+  opacity: 1;
 }
 
 .add-button {
