@@ -1160,3 +1160,17 @@ button:hover {
   color: #52675f;
   line-height: 1.7;
 }
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input {
+  display: block;
+}
+
+#addToWardrobe {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
