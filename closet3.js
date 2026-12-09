@@ -346,15 +346,34 @@ action.appendChild(deleteButton);
 
 /* ADD NEW CLOTHING */
 
+
 function addClothing() {
   const name = document.getElementById("clothingName").value.trim();
-  const category = document.getElementById("clothingCategory").value;
-  const condition = document.getElementById("clothingCondition").value;
-  const style = document.getElementById("clothingStyle").value;
+  const category = document.getElementById("clothingType").value.trim();
+  const condition = document.getElementById("condition").value.trim();
+  const style = document.getElementById("preferredStyle").value.trim();
 
-  if (!uploadedImage || !name) {
-    alert("Please add a photo and clothing name.");
+  if (!uploadedImage || !name || !category || !condition || !style) {
+    alert("Please complete all fields and add a photo.");
     return;
+  }
+
+  const conditionLower = condition.toLowerCase();
+
+  let conditionCode = "good";
+
+  if (conditionLower.includes("excellent")) {
+    conditionCode = "excellent";
+  } else if (
+    conditionLower.includes("stain") ||
+    conditionLower.includes("hole") ||
+    conditionLower.includes("tear") ||
+    conditionLower.includes("faded") ||
+    conditionLower.includes("broken") ||
+    conditionLower.includes("missing") ||
+    conditionLower.includes("loose")
+  ) {
+    conditionCode = "repair";
   }
 
   const item = {
@@ -362,8 +381,8 @@ function addClothing() {
       Math.random().toString(36).slice(2, 8),
     name: name,
     category: category,
-    condition: conditionLabels[condition] || condition,
-    conditionCode: condition,
+    condition: condition,
+    conditionCode: conditionCode,
     style: style,
     image: uploadedImage
   };
@@ -374,7 +393,6 @@ function addClothing() {
   if (!saveWardrobe(saved)) return;
 
   createClothingCard(item);
-  updateEmptyCloset();
   updateEmptyCloset();
   closeUploadModal();
 }
