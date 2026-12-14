@@ -833,6 +833,178 @@ No markdown or extra explanation.
   }
 });
 
+/* =========================================
+   ECOTAG — AI CARE LABEL READER
+========================================= */
+
+app.post("/api/ecotag-analyse", async (req, res) => {
+  try {
+    const { image } = req.body;
+
+    if (!image) {
+      return res.status(400).json({
+        error: "No care label photo was provided."
+      });
+    }
+
+    const match = String(image).match(
+      /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/
+    );
+
+    if (!match) {
+      return res.status(400).json({
+        error: "The care label image format is not supported."
+      });
+    }
+
+    const prompt = `
+You are E-Couture EcoTag, an assistant that reads clothing care labels.
+
+Look at the photo of a clothing care label and read:
+1. The fabric composition (materials and percentages).
+2. The care symbols and any written care instructions.
+
+HOW TO READ THE STANDARD CARE SYMBOLS:
+
+Washtub = washing.
+Dots inside show the maximum temperature: 1 dot = 30°C, 2 dots = 40°C,
+3 dots = 50°C, 4 dots = 60°C. A number inside means that temperature.
+A hand in the tub means hand wash only. A cross through it means do not wash.
+One line under the tub means a gentle cycle, two lines means very gentle.
+
+Square with a circle inside = tumble drying.
+1 dot = low heat, 2 dots = normal heat. A cross through it means do not tumble dry.
+A square with no circle (with lines inside) means line dry or dry flat.
+
+Triangle = bleach.
+An empty triangle means any bleach is fine. Two diagonal lines inside means
+non-chlorine bleach only. A cross through it means do not bleach.
+
+Iron = ironing.
+1 dot = low heat, 2 dots = medium heat, 3 dots = high heat.
+A cross through it means do not iron.
+
+Circle = professional dry cleaning.
+A letter inside (P, F or A) means it can be dry cleaned.
+A cross through it means do not dry clean.
+
+RULES:
+- Only report what you can actually see on the label. Do not guess.
+- If a symbol is unclear, say that it is unclear instead of guessing.
+- If an instruction is not on the label, use an empty string for that field.
+- If the photo is not a care label, or it is too blurry to read, set "readable"
+  to false and use "message" to explain how to take a better photo.
+- Write in simple, friendly English. Each care field is one short sentence.
+- Give 3 tips that suit this specific fabric and help the garment last longer.
+- recyclability must be one of:
+  "easy"  = a single natural fibre, such as 100% cotton, wool or linen
+  "mixed" = a blend of two fibres, or a single synthetic such as 100% polyester
+  "hard"  = contains elastane, spandex or Lycra, or three or more fibres
+- Give 2 realistic upcycling ideas for this fabric.
+- Do not recommend buying anything.
+- Do not use Markdown.
+
+Return ONLY valid JSON in exactly this format:
+{
+  "readable": true,
+  "message": "",
+  "fabrics": [{ "material": "Cotton", "percent": 100 }],
+  "fabricSummary": "One or two sentences about what this fabric is like to wear and care for.",
+  "care": {
+    "washing": "",
+    "drying": "",
+    "ironing": "",
+    "bleach": "",
+    "dryCleaning": ""
+  },
+  "tips": ["", "", ""],
+  "endOfLife": {
+    "recyclability": "easy",
+    "explanation": "One or two sentences about recycling this fabric.",
+    "upcycleIdeas": ["", ""]
+  }
+}
+`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: [{
+        role: "user",
+        parts: [
+          { text: prompt },
+          {
+            inlineData: {
+              mimeType: match[1],
+              data: match[2]
+            }
+          }
+        ]
+      }],
+      config: {
+        responseMimeType: "application/json"   // asks Gemini for pure JSON
+      }
+    });
+
+    const raw = response.text
+      .replace(/```json/gi, "")
+      .replace(/```/g, "")
+      .trim();
+
+    const result = JSON.parse(raw);
+
+    /* Keep only the fields the page expects, in safe sizes */
+    const text = value =>
+      typeof value === "string" ? value.trim().slice(0, 400) : "";
+
+    const list = value =>
+      Array.isArray(value)
+        ? value.map(text).filter(Boolean).slice(0, 5)
+        : [];
+
+    const care = result.care && typeof result.care === "object" ? result.care : {};
+    const end = result.endOfLife && typeof result.endOfLife === "object" ? result.endOfLife : {};
+
+    const fabrics = (Array.isArray(result.fabrics) ? result.fabrics : [])
+      .slice(0, 6)
+      .map(fabric => ({
+        material: text(fabric && fabric.material),
+        percent: Math.max(0, Math.min(100, Math.round(Number(fabric && fabric.percent)) || 0))
+      }))
+      .filter(fabric => fabric.material);
+
+    res.json({
+      readable: result.readable !== false,
+      message: text(result.message),
+      fabrics,
+      fabricSummary: text(result.fabricSummary),
+      care: {
+        washing: text(care.washing),
+        drying: text(care.drying),
+        ironing: text(care.ironing),
+        bleach: text(care.bleach),
+        dryCleaning: text(care.dryCleaning)
+      },
+      tips: list(result.tips),
+      endOfLife: {
+        recyclability: ["easy", "mixed", "hard"].includes(end.recyclability)
+          ? end.recyclability
+          : "mixed",
+        explanation: text(end.explanation),
+        upcycleIdeas: list(end.upcycleIdeas)
+      }
+    });
+
+  } catch (error) {
+    console.error("========== ECOTAG ERROR ==========");
+    console.error(error);
+    console.error("==================================");
+
+    res.status(500).json({
+      error: "EcoTag could not read this care label."
+    });
+  }
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`eCouture is running on port ${PORT}`);
 });
