@@ -137,9 +137,25 @@ res.json({
 
 app.post("/api/analyse-style", async (req, res) => {
 
-  const styles = [
-    "y2k", "streetwear", "casual", "chic",
-    "elegant", "sporty", "minimalist", "preppy"
+  /* Every aesthetic the quiz can give, with a short description for the AI */
+  const aesthetics = {
+    y2k: "Y2K: playful 2000s fashion, low-rise denim, baby tees, bright colours, metallics and fun accessories",
+    coquette: "Coquette: soft and romantic, bows, lace, pastel pinks, pearls and ballet flats",
+    grunge: "Grunge: moody and undone, flannel, ripped denim, band tees, combat boots and dark colours",
+    streetwear: "Streetwear: oversized hoodies, cargos, sneakers, caps and bold layering",
+    oldmoney: "Old Money: quiet luxury, tailoring, knitwear, loafers, camel, navy and cream",
+    cottagecore: "Cottagecore: countryside and dreamy, florals, linen, cardigans and soft earthy colours",
+    darkacademia: "Dark Academia: bookish and moody, tweed, turtlenecks, plaid, brown and burgundy",
+    boho: "Boho: free-spirited, flowy fabrics, earthy tones, prints and layered jewellery",
+    minimalist: "Minimalist: simple pieces, clean lines and neutral colours",
+    preppy: "Preppy: neat and classic, polos, knit vests, varsity jackets, pleated skirts and chinos",
+    sporty: "Sporty: athleisure, tracksuits, leggings, trainers and comfortable active pieces"
+  };
+
+  /* Styles that suit younger children */
+  const childStyles = [
+    "y2k", "streetwear", "cottagecore", "boho",
+    "minimalist", "preppy", "sporty"
   ];
 
   try {
@@ -151,6 +167,10 @@ app.post("/api/analyse-style", async (req, res) => {
       description
     } = req.body;
 
+    const allowed = age === "child"
+      ? childStyles
+      : Object.keys(aesthetics);
+
     const answersText = (Array.isArray(answers) ? answers : [])
       .map((answer, index) =>
         `Answer ${index + 1}: ${String(answer ?? "").slice(0, 200)}`
@@ -160,29 +180,23 @@ app.post("/api/analyse-style", async (req, res) => {
     const prompt = `
 You are the eCouture AI Style Analyst.
 
-Analyse the user's complete fashion quiz and determine their personal
-fashion style profile.
+Analyse the user's fashion quiz and decide which fashion aesthetics
+fit them best.
 
-The ONLY style categories you may use are:
+The ONLY aesthetics you may use are:
 
-Y2K
-Streetwear
-Casual
-Chic
-Elegant
-Sporty
-Minimalist
-Preppy
+${allowed.map(key => `${key} = ${aesthetics[key]}`).join("\n")}
 
 USER INFORMATION:
 
 Age group:
-${age}
+${age || "Not given"}
 
 Preferred collection:
-${collection}
+${collection || "Not given"}
 
-QUIZ ANSWERS:
+QUIZ ANSWERS
+(the aesthetic each answer was written for is shown in brackets as a hint):
 
 ${answersText}
 
@@ -190,30 +204,17 @@ USER'S OWN STYLE DESCRIPTION:
 
 ${description || "No description provided."}
 
-Analyse the user's preferences as a whole.
+Look at the answers as a whole: outfits, accessories, fit, jacket,
+colours, priorities and their own description. If their description
+clearly names or describes an aesthetic, give it extra weight.
 
-Do NOT simply count how many answers belong to each style.
+Choose ONE clear main aesthetic. Do not spread the scores evenly.
+Give a percentage to AT MOST 3 aesthetics and 0 to all the others.
+The percentages MUST add up to exactly 100.
 
-Consider the meaning of their outfit choices, preferred fit,
-accessories, jacket, colour palette, priorities and their own
-description.
+Return ONLY valid JSON with exactly these keys:
 
-Return percentages for ALL eight styles.
-
-The percentages MUST total exactly 100.
-
-Return ONLY valid JSON in exactly this format:
-
-{
-  "y2k": 0,
-  "streetwear": 0,
-  "casual": 0,
-  "chic": 0,
-  "elegant": 0,
-  "sporty": 0,
-  "minimalist": 0,
-  "preppy": 0
-}
+${JSON.stringify(Object.fromEntries(allowed.map(key => [key, 0])), null, 2)}
 
 Do not include markdown.
 Do not include an explanation.
@@ -237,32 +238,33 @@ Do not include an explanation.
 
     const parsed = JSON.parse(text);
 
-    // read the 8 scores even if Gemini writes "Y2K" or "Streetwear"
+    // read the scores even if Gemini writes "Old Money" or "Dark_Academia"
     const found = {};
     for (const [key, value] of Object.entries(parsed)) {
       found[key.toLowerCase().replace(/[^a-z0-9]/g, "")] = Number(value) || 0;
     }
 
-    const scores = {};
-    for (const style of styles) {
-      scores[style] = Math.max(0, found[style] || 0);
-    }
+    // keep the top 3 allowed aesthetics only
+    const top = allowed
+      .map(style => [style, Math.max(0, found[style] || 0)])
+      .filter(([, score]) => score > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
 
-    const total = Object.values(scores).reduce((a, b) => a + b, 0);
-
-    if (total <= 0) {
+    if (!top.length) {
       throw new Error("Gemini returned no style scores.");
     }
 
-    // make sure the percentages always add up to exactly 100
+    // make sure the (up to 3) percentages add up to exactly 100
+    const total = top.reduce((sum, [, score]) => sum + score, 0);
+    const scores = Object.fromEntries(Object.keys(aesthetics).map(style => [style, 0]));
+
     let sum = 0;
-    for (const style of styles) {
-      scores[style] = Math.round((scores[style] / total) * 100);
+    for (const [style, score] of top) {
+      scores[style] = Math.round((score / total) * 100);
       sum += scores[style];
     }
-
-    const topStyle = styles.reduce((a, b) => (scores[b] > scores[a] ? b : a));
-    scores[topStyle] += 100 - sum;
+    scores[top[0][0]] += 100 - sum;
 
     res.json(scores);
 
