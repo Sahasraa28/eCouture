@@ -19,52 +19,27 @@ body {
 }
 
 
-/* NAVBAR */
+/* NAVBAR: styles now live in navbar.css */
 
-.navbar {
-  width: 90%;
-  margin: 25px auto;
-  padding: 15px 35px;
-  background: #e1e1e1;
-  border-radius: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,.08);
-}
+/* FOOTER LOGOS (these used to share the navbar's rules) */
 
-.brand {
+.footer .brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.logo-icon {
+.footer .logo-icon {
   width: 58px;
   height: 58px;
   border-radius: 50%;
   object-fit: cover;
 }
 
-.logo-text {
+.footer .logo-text {
   width: 155px;
   height: auto;
   object-fit: contain;
-}
-
-.navbar nav {
-  display: flex;
-  gap: 30px;
-}
-
-.navbar a {
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.navbar a:hover {
-  color: #80605a;
 }
 
 
@@ -301,17 +276,6 @@ body {
 
 @media(max-width:900px) {
 
-  .navbar {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .navbar nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-  }
-
   .hero {
     grid-template-columns: 1fr;
   }
@@ -372,12 +336,12 @@ body {
     padding: 30px 25px;
   }
 
-  .logo-icon {
+  .footer .logo-icon {
     width: 50px;
     height: 50px;
   }
 
-  .logo-text {
+  .footer .logo-text {
     width: 130px;
   }
 }
