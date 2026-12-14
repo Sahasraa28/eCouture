@@ -3,26 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Features - E-couture</title>
+<title>Features | E-couture</title>
+<meta name="description" content="Explore E-couture's features: a digital closet, AI tailor and stylist, a style quiz and EcoStreak, all built to help you rewear what you already own.">
 <link rel="stylesheet" href="features.css">
 </head>
 <body>
 <header class="navbar">
-    <div class="brand">
-        <img src="logo.jpeg" class="logo-icon" alt="E-couture logo">
+    <a href="index.html" class="brand" aria-label="E-couture home">
+        <img src="logo.jpeg" class="logo-icon" alt="">
         <img src="logo2.jpeg" class="logo-text" alt="E-couture">
-    </div>
-    <nav>
+    </a>
+    <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="closet3.html">Digital Closet</a>
         <a href="ecostreak.html">EcoStreak</a>
-        <a href="features.html">Features</a>
+        <a href="features.html" aria-current="page">Features</a>
         <a href="impact.html">Impact</a>
         <a href="quiz.html">Style Quiz</a>
         <a href="chatwithus.html">Chat with us</a>
     </nav>
 </header>
-<section class="features">
+
+<main class="features">
     <div class="features-intro">
         <span class="tag">WHAT WE OFFER</span>
         <h1>Fashion, but <span>more sustainable.</span></h1>
@@ -31,117 +33,186 @@
             while reducing fashion waste.
         </p>
     </div>
+
     <div class="feature-grid">
-        <div class="feature-card">
-            <div class="icon">👗</div>
+        <article class="feature-card">
+            <div class="icon" aria-hidden="true">👗</div>
             <h2>Digital Closet</h2>
             <p>
                 Upload your clothes and discover simple ways
                 to repair and reuse them.
             </p>
             <a href="closet3.html">Explore →</a>
-        </div>
-        <div class="feature-card">
-            <div class="icon">✨</div>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon" aria-hidden="true">✨</div>
             <h2>Style Quiz</h2>
             <p>
                 Discover your personal style and learn how
                 to make the most of what you already own.
             </p>
             <a href="quiz.html">Take Quiz →</a>
-        </div>
-        <div class="feature-card">
-            <div class="icon">♻️</div>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon" aria-hidden="true">♻️</div>
             <h2>AI Tailor</h2>
             <p>
-                Upload pieces in digital closet 
-                & use ecouture's AI tailor to help you reuse, recycle & upcycle them.
+                Upload pieces to your Digital Closet and let our AI tailor
+                show you how to repair, reuse or upcycle them.
             </p>
-            <a href="closet3.html">Use AI tailor →</a>
-        </div>
-         <div class="feature-card">
-            <div class="icon">🧵</div>
-            <h2>AI stylist</h2>
+            <a href="closet3.html#tailor">Use AI Tailor →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon" aria-hidden="true">🧵</div>
+            <h2>AI Stylist</h2>
             <p>
-                Using your style profile AI stylist dresses you with the pieces available in your closet
-                according to your occasion.
+                Our AI stylist builds outfits for any occasion
+                from clothes already in your closet.
             </p>
-            <a href="closet3.html">Use AI stylist →</a>
-        </div>
-         <div class="feature-card">
-            <div class="icon">🛍️</div>
-            <h2>Ecostreak</h2>
+            <a href="closet3.html#stylist">Use AI Stylist →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon" aria-hidden="true">🔥</div>
+            <h2>EcoStreak</h2>
             <p>
-                Upload pics of your outfit as the AI assesses the pieces with relevance
-                to digital wardrobe it updates your streak, keep going!
+                Upload today's outfit and our AI matches it to pieces
+                in your closet. Rewear to keep your streak going!
             </p>
-            <a href="ecostreak.html">Update streak →</a>
-        </div>
-        <div class="feature-card">
-            <div class="icon">🤗</div>
+            <a href="ecostreak.html">Update Streak →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon" aria-hidden="true">🤗</div>
             <h2>Chat with us</h2>
             <p>
-                Talk to us! whenever you want tips or guidance let us know,
-                or if you want to provide us with some much appreciated feedback, feel free to!
+                Need styling tips or want to share feedback?
+                We'd love to hear from you.
             </p>
-            <a href="chatwithus.html">Talk to us →</a>
-        </div>
+            <a href="chatwithus.html">Talk to Us →</a>
+        </article>
     </div>
+
     <!-- SDG 12 GAME -->
-    <div class="game">
+    <section class="game" aria-labelledby="game-title">
         <span class="tag">SDG 12 CHALLENGE</span>
-        <h2>Make the Sustainable Choice</h2>
-        <p>Test your sustainable fashion knowledge!</p>
-        <p id="q"></p>
+        <h2 id="game-title">Make the Sustainable Choice</h2>
+        <p class="game-sub">Test your sustainable fashion knowledge!</p>
+
+        <p class="progress" id="progress"></p>
+        <p class="question" id="q"></p>
         <div id="answers"></div>
-        <p id="result"></p>
-    </div>
-</section>
+        <p id="feedback" aria-live="polite"></p>
+        <div class="game-controls">
+            <button type="button" id="next" hidden>Next →</button>
+            <button type="button" id="restart" hidden>Play again ↻</button>
+        </div>
+    </section>
+</main>
+
 <script>
 const questions = [
-    [
-        "Your shirt has a small tear. What do you do?",
-        ["Throw it away 🗑️", "Repair it 🧵", "Buy a new one 🛍️"],
-        1
-    ],
-    [
-        "You don't wear your jeans anymore. What should you do?",
-        ["Throw them away 🗑️", "Donate them ♻️", "Buy new ones 🛍️"],
-        1
-    ],
-    [
-        "How can you make clothes last longer?",
-        ["Take care of them 🧵", "Replace them often 🛍️", "Throw them away 🗑️"],
-        0
-    ]
+    {
+        q: "Your shirt has a small tear. What do you do?",
+        options: ["Throw it away 🗑️", "Repair it 🧵", "Buy a new one 🛍️"],
+        answer: 1,
+        tip: "A few stitches can fix a small tear in minutes, and the shirt stays out of landfill."
+    },
+    {
+        q: "You don't wear your jeans anymore. What should you do?",
+        options: ["Throw them away 🗑️", "Donate them ♻️", "Buy new ones 🛍️"],
+        answer: 1,
+        tip: "Donating, swapping or upcycling gives your jeans a second life with someone else."
+    },
+    {
+        q: "How can you make clothes last longer?",
+        options: ["Take care of them 🧵", "Replace them often 🛍️", "Throw them away 🗑️"],
+        answer: 0,
+        tip: "Washing cold, air-drying and fixing small damage early all help clothes last for years."
+    }
 ];
+
+const els = {
+    progress: document.getElementById("progress"),
+    q: document.getElementById("q"),
+    answers: document.getElementById("answers"),
+    feedback: document.getElementById("feedback"),
+    next: document.getElementById("next"),
+    restart: document.getElementById("restart")
+};
+
 let n = 0;
 let score = 0;
+
 function show() {
-    let x = questions[n];
-    document.getElementById("q").textContent = x[0];
-    document.getElementById("answers").innerHTML =
-        x[1].map((a, i) =>
-        `<button onclick="answer(${i})">${a}</button>`
-        ).join("");
+    const item = questions[n];
+    els.progress.textContent = `Question ${n + 1} of ${questions.length}`;
+    els.q.textContent = item.q;
+    els.feedback.textContent = "";
+    els.feedback.className = "";
+    els.next.hidden = true;
+    els.answers.innerHTML = "";
+
+    item.options.forEach((text, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = text;
+        btn.addEventListener("click", () => answer(i));
+        els.answers.appendChild(btn);
+    });
 }
+
 function answer(i) {
-    if (i == questions[n][2]) score++;
-    n++;
-    if (n < questions.length) {
-        show();
+    const item = questions[n];
+    const buttons = els.answers.querySelectorAll("button");
+    buttons.forEach(b => (b.disabled = true));
+    buttons[item.answer].classList.add("correct");
+
+    if (i === item.answer) {
+        score++;
+        els.feedback.textContent = "✅ Nice choice! " + item.tip;
+        els.feedback.className = "good";
     } else {
-        document.getElementById("q").textContent =
-            "🌱 Game Complete!";
-        document.getElementById("answers").innerHTML = "";
-        document.getElementById("result").textContent =
-            `You scored ${score}/3!`;
+        buttons[i].classList.add("wrong");
+        els.feedback.textContent = "Not quite. " + item.tip;
+        els.feedback.className = "bad";
     }
+
+    els.next.textContent = n < questions.length - 1 ? "Next →" : "See my score →";
+    els.next.hidden = false;
+    els.next.focus();
 }
-function showTips() {
-    document.getElementById("tips").textContent =
-        "Small hole? Try stitching it. Loose button? Sew it back on. Don't replace it before trying to repair it! 🧵";
+
+function finish() {
+    els.progress.textContent = "";
+    els.q.textContent = "🌱 Game complete!";
+    els.answers.innerHTML = "";
+    els.next.hidden = true;
+    els.feedback.className = "";
+    els.feedback.textContent =
+        `You scored ${score}/${questions.length}. ` +
+        (score === questions.length
+            ? "You're a sustainable fashion pro!"
+            : "Every repair and rewear counts. Try again?");
+    els.restart.hidden = false;
 }
+
+els.next.addEventListener("click", () => {
+    n++;
+    if (n < questions.length) show();
+    else finish();
+});
+
+els.restart.addEventListener("click", () => {
+    n = 0;
+    score = 0;
+    els.restart.hidden = true;
+    show();
+});
+
 show();
 </script>
 </body>
