@@ -78,7 +78,7 @@ document.addEventListener("click", e => {
 
   if (current === 0) {
     age = answer.dataset.value;
-    createQuestions();   // the outfit questions depend on age group
+    createQuestions();
   }
 
   if (current === 1) {
@@ -91,63 +91,7 @@ document.addEventListener("click", e => {
 
 function createQuestions() {
 
-  // Teens and adults share the same answers; children get kid-friendly ones
-  const child = {
-    outfitAnswers: [
-      ["sporty", "Joggers, sweatshirt & trainers"],
-      ["preppy", "Polo shirt, shorts & sneakers"],
-      ["y2k", "Bright T-shirt, colourful jeans & fun sneakers"],
-      ["cottagecore", "Flowery top or dress with a cardigan"],
-      ["streetwear", "Big hoodie, cargos & high-tops"],
-      ["minimalist", "Plain T-shirt & jeans in simple colours"]
-    ],
-
-    accessoryAnswers: [
-      ["sporty", "Sports watch"],
-      ["preppy", "Cap or headband"],
-      ["y2k", "Colourful sunglasses or bracelets"],
-      ["streetwear", "Bucket hat"],
-      ["cottagecore", "Straw hat or flower hair clip"],
-      ["boho", "Beaded friendship bracelets"]
-    ],
-
-    fitAnswers: [
-      ["sporty", "Loose and easy to move in"],
-      ["preppy", "Neat and comfortable"],
-      ["y2k", "Fun and colourful"],
-      ["streetwear", "Big and baggy"],
-      ["minimalist", "Simple and comfy"],
-      ["boho", "Flowy and relaxed"]
-    ],
-
-    jacketAnswers: [
-      ["sporty", "Lightweight sports jacket"],
-      ["preppy", "Classic cardigan"],
-      ["streetwear", "Oversized hoodie jacket"],
-      ["y2k", "Colourful denim jacket"],
-      ["cottagecore", "Cosy knitted cardigan"],
-      ["minimalist", "Plain zip-up jacket"]
-    ],
-
-    colourAnswers: [
-      ["y2k", "Bright pink, blue & purple"],
-      ["sporty", "Blue, red, black & white"],
-      ["preppy", "Navy, white & light blue"],
-      ["cottagecore", "Soft green, yellow & flowers"],
-      ["minimalist", "White, grey & beige"],
-      ["streetwear", "Black, grey & green"]
-    ],
-
-    priorityAnswers: [
-      ["sporty", "Being able to run and play"],
-      ["y2k", "Wearing fun, bright clothes"],
-      ["preppy", "Looking neat"],
-      ["streetwear", "Looking cool"],
-      ["minimalist", "Feeling comfy"],
-      ["cottagecore", "Wearing pretty patterns"]
-    ]
-  };
-
+  // Teens and adults share the same answers
   const older = {
     outfitAnswers: [
       ["y2k", "Low-rise jeans, baby tee & butterfly clips"],
@@ -216,7 +160,7 @@ function createQuestions() {
     ]
   };
 
-  const data = age === "child" ? child : older;
+  const data = older;
 
   Object.entries(data).forEach(([id, options]) => {
     addAnswers(id, options);
