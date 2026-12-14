@@ -1,9 +1,16 @@
-/* E-COUTURE ECOTAG (care label scanner)
+/* E-COUTURE ECOSCANNER
+   Two modes: EcoTag (care labels) and EcoCheck (do I need this?)
    Same look as the EcoStreak page */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 [hidden] { display: none !important; }
+
+/* show only the parts for the mode that's switched on */
+body[data-mode="ecotag"] [data-show="ecocheck"],
+body[data-mode="ecocheck"] [data-show="ecotag"] {
+  display: none !important;
+}
 
 body {
   font-family: "DM Sans", sans-serif;
@@ -32,12 +39,22 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
+.result-section button:focus-visible {
+  outline-color: #f6f1ec;
+}
+
+.result-section .save-block button:focus-visible,
+.result-section .decision-block button:focus-visible {
+  outline-color: #253c35;
+}
+
 /* shared glass card look */
 .hero-text,
-.saved-card,
+.stats-card,
 .section-heading,
 .scan-card,
-.saved-section {
+.library-section,
+.mode-switch {
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 28px;
@@ -48,8 +65,8 @@ input:focus-visible {
 
 /* HERO */
 
-.care-hero {
-  padding: 50px 8% 35px;
+.scanner-hero {
+  padding: 50px 8% 30px;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
   gap: 50px;
@@ -73,40 +90,80 @@ input:focus-visible {
   max-width: 640px;
 }
 
-.saved-card {
-  padding: 40px 30px;
+.stats-card {
+  padding: 34px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  align-content: center;
   text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 68px;
+  line-height: 1;
+}
+
+.stat-label {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+}
+
+.stats-message {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+
+/* MODE SWITCH */
+
+.mode-switch {
+  margin: 0 8%;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-radius: 24px;
+}
+
+.mode-switch button {
+  border: none;
+  border-radius: 18px;
+  padding: 16px 20px;
+  background: transparent;
+  color: #253c35;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 2px;
+  transition: background 0.2s, color 0.2s;
 }
 
-.saved-title {
-  font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 700;
+.mode-switch button:hover {
+  background: rgba(255, 255, 255, 0.6);
 }
 
-.saved-count {
-  display: block;
+.mode-switch button[aria-selected="true"] {
+  background: #253c35;
+  color: white;
+}
+
+.mode-name {
   font-family: "Playfair Display", serif;
-  font-size: 82px;
-  line-height: 1;
-  margin: 14px 0 10px;
-}
-
-.saved-message {
-  line-height: 1.6;
-  font-size: 14px;
-  max-width: 280px;
-}
-
-.saved-link {
-  margin-top: 18px;
-  color: #253c35;
+  font-size: 24px;
   font-weight: 700;
-  text-underline-offset: 4px;
+}
+
+.mode-hint {
+  font-size: 14px;
+  opacity: 0.85;
 }
 
 
@@ -130,7 +187,7 @@ input:focus-visible {
   margin-bottom: 20px;
 }
 
-.section-heading > p {
+.section-heading p {
   line-height: 1.7;
 }
 
@@ -138,6 +195,23 @@ input:focus-visible {
   margin-top: 22px;
   padding-left: 20px;
   line-height: 1.9;
+}
+
+.closet-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.closet-note:empty {
+  display: none;
+}
+
+.closet-note a {
+  color: #253c35;
+  font-weight: 700;
 }
 
 .scan-card {
@@ -156,7 +230,7 @@ input:focus-visible {
   padding: 40px;
 }
 
-.label-icon {
+.scan-icon {
   width: 80px;
   height: 80px;
   display: flex;
@@ -226,12 +300,12 @@ input:focus-visible {
   background: #253c35;
 }
 
-.label-preview {
+.photo-preview {
   text-align: center;
   padding: 16px;
 }
 
-.label-preview img {
+.photo-preview img {
   display: block;
   width: 100%;
   max-width: 420px;
@@ -253,9 +327,9 @@ input:focus-visible {
 }
 
 
-/* AI RESULT */
+/* AI RESULT (both modes) */
 
-.care-result-section {
+.result-section {
   margin: 0 8% 70px;
   padding: 55px;
   background: #253c35;
@@ -264,7 +338,7 @@ input:focus-visible {
   scroll-margin-top: 20px;
 }
 
-.care-result-section h2 {
+.result-section h2 {
   font-size: 42px;
   margin-bottom: 10px;
 }
@@ -275,49 +349,57 @@ input:focus-visible {
   opacity: 0.85;
 }
 
-#careResult {
+#result {
   margin-top: 30px;
 }
 
-.care-grid {
+.result-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
 
-.care-block {
+.result-block {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
   padding: 26px 28px;
 }
 
-.care-block h3 {
+.result-block h3 {
   font-size: 24px;
   margin-bottom: 16px;
 }
 
-.care-block p,
-.care-block li {
+.result-block p,
+.result-block li {
   line-height: 1.65;
 }
 
-.care-block ul {
+.result-block ul {
   padding-left: 20px;
 }
 
-.care-block li + li {
-  margin-top: 6px;
+.result-block li + li {
+  margin-top: 8px;
 }
 
-.care-block h4 {
+.result-block h4 {
   font-size: 13px;
   letter-spacing: 1.5px;
   margin: 20px 0 8px;
   color: #d5e4dc;
 }
 
-/* fabric bars */
+.result-block .muted {
+  opacity: 0.85;
+}
+
+.result-block.wide {
+  grid-column: 1 / -1;
+}
+
+/* ECOTAG: fabric bars */
 .fabric {
   margin-bottom: 14px;
 }
@@ -348,7 +430,7 @@ input:focus-visible {
   opacity: 0.9;
 }
 
-/* washing instructions */
+/* ECOTAG: washing instructions */
 .care-list {
   display: grid;
   gap: 12px;
@@ -372,8 +454,8 @@ input:focus-visible {
   color: #d5e4dc;
 }
 
-/* recyclability pill */
-.recycle-pill {
+/* pills (recyclability, verdicts, decisions) */
+.pill {
   display: inline-block;
   padding: 7px 14px;
   border-radius: 20px;
@@ -383,25 +465,73 @@ input:focus-visible {
   margin-bottom: 12px;
 }
 
-.recycle-pill.easy  { background: #cfe3d6; }
-.recycle-pill.mixed { background: #f3dfb8; }
-.recycle-pill.hard  { background: #efc1bc; }
+.pill.easy, .pill.gap      { background: #cfe3d6; }
+.pill.mixed, .pill.think   { background: #f3dfb8; }
+.pill.hard, .pill.similar  { background: #efc1bc; }
 
-/* unreadable label */
-.care-unreadable {
+/* ECOCHECK: verdict banner */
+.verdict {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 18px;
+}
+
+.verdict h3 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.verdict .item-name {
+  font-weight: 700;
+  color: #d5e4dc;
+  margin-bottom: 8px;
+}
+
+.verdict p {
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+.match-list {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  gap: 12px;
+}
+
+.match-list li {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.match-list li + li {
+  margin-top: 0 !important;
+}
+
+.match-list strong {
+  display: block;
+}
+
+/* unreadable photo */
+.unreadable {
   background: rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 26px 28px;
   line-height: 1.65;
 }
 
-.care-unreadable h3 {
+.unreadable h3 {
   font-size: 26px;
   margin-bottom: 10px;
 }
 
-/* save to library */
-.save-block {
+/* light boxes at the bottom of a result (save / decide) */
+.save-block,
+.decision-block {
   margin-top: 18px;
   background: #f6f1ec;
   color: #253c35;
@@ -409,12 +539,14 @@ input:focus-visible {
   padding: 26px 28px;
 }
 
-.save-block h3 {
+.save-block h3,
+.decision-block h3 {
   font-size: 24px;
   margin-bottom: 6px;
 }
 
-.save-block > p {
+.save-block > p,
+.decision-block > p {
   margin-bottom: 16px;
   line-height: 1.6;
 }
@@ -450,53 +582,86 @@ input:focus-visible {
   color: #74807b;
 }
 
-.save-button {
-  border: none;
+.dark-button,
+.light-button {
   border-radius: 50px;
   padding: 14px 25px;
-  background: #253c35;
-  color: white;
   font-weight: 700;
   letter-spacing: 1px;
   cursor: pointer;
 }
 
-.save-button:hover {
+.dark-button {
+  border: 2px solid #253c35;
+  background: #253c35;
+  color: white;
+}
+
+.dark-button:hover {
   background: #1b2d27;
 }
 
-.save-message {
+.light-button {
+  border: 2px solid #253c35;
+  background: transparent;
+  color: #253c35;
+}
+
+.light-button:hover {
+  background: rgba(37, 60, 53, 0.08);
+}
+
+.dark-button:disabled,
+.light-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* the option the person picked stays clear */
+.dark-button.chosen,
+.light-button.chosen {
+  opacity: 1;
+}
+
+.decision-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-message {
   margin-top: 12px;
   font-weight: 500;
   min-height: 1.4em;
+  line-height: 1.5;
 }
 
 
-/* SAVED LABELS */
+/* LIBRARIES (saved labels / EcoCheck history) */
 
-.saved-section {
+.library-section {
   margin: 0 8% 100px;
   padding: 45px 40px;
   scroll-margin-top: 20px;
 }
 
-.saved-section h2 {
+.library-section h2 {
   font-size: clamp(32px, 3vw, 42px);
   margin-bottom: 24px;
 }
 
-.saved-list {
+.library-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 16px;
 }
 
-.saved-empty {
+.library-empty {
   line-height: 1.7;
   max-width: 520px;
 }
 
-.saved-item {
+.library-item {
   background: white;
   border-radius: 20px;
   padding: 22px 22px 18px;
@@ -506,25 +671,32 @@ input:focus-visible {
   box-shadow: 0 8px 20px rgba(37, 60, 53, 0.06);
 }
 
-.saved-item h3 {
+.library-item h3 {
   font-size: 21px;
 }
 
-.saved-item .saved-fabric {
+.library-item .pill {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 12px;
+  padding: 5px 11px;
+}
+
+.library-item .strong {
   font-weight: 500;
 }
 
-.saved-item p {
+.library-item p {
   line-height: 1.55;
   font-size: 14px;
 }
 
-.saved-item .saved-date {
+.library-item .date {
   color: #5d6c66;
   font-size: 13px;
 }
 
-.saved-item button {
+.library-item .remove {
   align-self: flex-start;
   margin-top: 6px;
   background: none;
@@ -542,17 +714,17 @@ input:focus-visible {
 /* TABLET */
 
 @media (max-width: 900px) {
-  .care-hero,
+  .scanner-hero,
   .scan-section {
     grid-template-columns: 1fr;
     gap: 25px;
   }
 
-  .care-grid {
+  .result-grid {
     grid-template-columns: 1fr;
   }
 
-  .care-result-section {
+  .result-section {
     padding: 40px 30px;
   }
 }
@@ -561,22 +733,31 @@ input:focus-visible {
 /* PHONES */
 
 @media (max-width: 520px) {
-  .care-hero { padding: 30px 5% 20px; }
+  .scanner-hero { padding: 30px 5% 20px; }
+  .mode-switch { margin: 0 5%; }
   .scan-section { padding: 20px 5% 50px; }
-  .care-result-section,
-  .saved-section { margin-left: 5%; margin-right: 5%; }
+  .result-section,
+  .library-section { margin-left: 5%; margin-right: 5%; }
 
   .hero-text,
   .section-heading,
-  .saved-section { padding: 30px 24px; }
+  .library-section { padding: 30px 24px; }
+
+  .stat-number { font-size: 54px; }
+
+  .mode-switch button { padding: 12px 10px; }
+  .mode-name { font-size: 20px; }
+  .mode-hint { font-size: 12px; }
 
   .upload-area { padding: 26px 18px; min-height: 300px; }
   .scan-card { padding: 14px; }
 
-  .care-result-section { padding: 30px 18px; }
-  .care-result-section h2 { font-size: 34px; }
-  .care-block,
-  .save-block { padding: 22px 20px; }
+  .result-section { padding: 30px 18px; }
+  .result-section h2 { font-size: 34px; }
+  .result-block,
+  .verdict,
+  .save-block,
+  .decision-block { padding: 22px 20px; }
 
   .care-list div { grid-template-columns: 1fr; gap: 4px; }
 
