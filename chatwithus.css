@@ -8,61 +8,7 @@ font-family: Arial, sans-serif;
 background: linear-gradient(to right, #7e9f94, #c9a7a1);
 }
 
-/* NAVBAR */
-
-.navbar {
-width: 90%;
-margin: 25px auto;
-padding: 15px 35px;
-background: #e1e1e1;
-border-radius: 15px;
-
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: nowrap;
-
-box-shadow: 0 8px 25px rgba(0,0,0,.08);
-
-}
-
-.brand {
-display: flex;
-align-items: center;
-gap: 12px;
-}
-
-.logo-icon {
-width: 58px;
-height: 58px;
-border-radius: 50%;
-object-fit: cover;
-}
-
-.logo-text {
-width: 155px;
-height: auto;
-object-fit: contain;
-}
-
-.navbar nav {
-display: flex;
-gap: 30px;
-flex-wrap: wrap;
-justify-content: flex-end;
-}
-
-.navbar a {
-text-decoration: none;
-color: #333;
-font-weight: 500;
-white-space: nowrap;
-transition: .2s;
-}
-
-.navbar a:hover {
-color: #8da89f;
-}
+/* NAVBAR: styles now live in navbar.css */
 
 /* CHAT PAGE */
 
@@ -331,27 +277,6 @@ white-space: nowrap;
 /* MOBILE */
 
 @media (max-width: 700px) {
-
-.navbar {
-    flex-direction: column;
-    gap: 15px;
-    padding: 18px 20px;
-}
-
-.navbar nav {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.logo-icon {
-    width: 50px;
-    height: 50px;
-}
-
-.logo-text {
-    width: 130px;
-}
 
 .chat-page {
     width: 95%;
