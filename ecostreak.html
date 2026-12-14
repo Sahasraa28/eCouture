@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Outfit Check-In | E-Couture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="ecostreak.css">
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <title>My eCloset</title>
+  <link rel="stylesheet" href="closet3.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navbar.css">
-</head>
+</head> 
+
 <body>
- 
-<!-- NAVBAR -->
 
 <header class="navbar">
     <a href="index.html" class="brand" aria-label="E-couture home">
@@ -22,8 +18,9 @@
     </a>
     <nav aria-label="Main">
         <a href="index.html">Home</a>
-        <a href="closet3.html">Digital Closet</a>
-        <a href="ecostreak.html" aria-current="page">EcoStreak</a>
+        <a href="closet3.html" aria-current="page">Digital Closet</a>
+        <a href="ecostreak.html">EcoStreak</a>
+        <a href="ecotag.html">EcoTag</a>
         <a href="features.html">Features</a>
         <a href="impact.html">Impact</a>
         <a href="quiz.html">Style Quiz</a>
@@ -31,86 +28,194 @@
     </nav>
 </header>
 
-  <main>
-    <section class="eco-hero">
-      <div class="hero-text">
-        <p class="small-title">E-COUTURE OUTFIT CHECK-IN</p>
-        <h1>Make repeating outfits <i>worth repeating.</i></h1>
-        <p class="hero-description">Turn sustainable fashion into a daily habit. Rediscover your wardrobe, rewear your favourite pieces, and make every outfit count.</p>
-      </div>
-      
-<div class="streak-card">
+<h1>Digital Wardrobe</h1>
 
-  <div class="streak-icon">
-    <img src="Streak-icon.jpeg" alt="EcoStreak icon">
-  </div>
+<div class="style-profile" id="styleProfile">
 
-  <p class="streak-title">YOUR ECOSTREAK</p>
+  <h2> Your <I>Style</I> Profile</h2>
 
-  <div class="streak-number">
-    <span id="streakNumber">1</span>
-    <span class="days">DAY STREAK</span>
-  </div>
-
-  <p class="streak-message" id="streakMessage">
-    Keep your EcoStreak alive!
+  <p id="savedStyle">
+    Complete the Style Quiz to discover your style.
   </p>
 
 </div>
-    </section>
+  
+<section class="ai-stylist" id="stylist">
 
-    <section class="checkin-section">
-      <div class="section-heading">
-        <p class="small-title">TODAY'S OUTFIT CHECK-IN</p>
-        <h2>What are you wearing today?</h2>
-        <p>Upload a photo of your outfit and let E-Couture AI find clothes that may already exist in your Digital Closet.</p>
+  <div class="ai-stylist-heading">
+    <p class="ai-small-title">E-COUTURE AI</p>
+    <h2><B>AI Personal Stylist</B></h2>
+
+    <p>
+      Let AI create a personalised outfit using clothes
+      already in your Digital Wardrobe.
+    </p>
+  </div>
+
+
+  <div class="ai-controls">
+
+    <label for="occasion">
+      What are you dressing for?
+    </label>
+
+    <input
+  type="text"
+  id="occasion"
+  placeholder="e.g. Birthday dinner, university, beach day..."
+>
+
+
+    <button id="aiStyleButton">
+       <I>AI STYLE ME</I>
+    </button>
+
+  </div>
+
+
+  <div id="aiResult" class="ai-result">
+
+    <p>
+      Choose an occasion and let your AI stylist
+      create a new look from your wardrobe.
+    </p>
+
+  </div>
+
+</section>
+
+<main class="main" id="tailor">
+  <div class="top">
+    <input class="search" id="searchInput" placeholder="Search clothes...">
+    <button id="uploadButton">+ Upload Clothing</button>
+  </div>
+
+ <div class="container" id="clothingContainer"></div>
+
+<div class="no-results" id="noResults">
+  <div class="empty-closet">
+    <div class="empty-icon"></div>
+    <h2>Your Digital Closet is waiting!</h2>
+    <p>Upload your first garment and start giving your clothes a second life.</p>
+  </div>
+</div>
+
+</main>
+  
+<div class="modal" id="viewModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeViewModal()">×</button>
+
+    <div class="view-header">
+      <img id="viewImage" src="" alt="Clothing">
+
+      <div class="view-info">
+        <h2 id="viewName">Clothing</h2>
+
+        <p>
+          <strong>Type:</strong>
+          <span id="viewCategory"></span>
+        </p>
+
+        <p>
+          <strong>Condition:</strong>
+          <span id="viewCondition"></span>
+        </p>
+
+        <p>
+          <strong>Style:</strong>
+          <span id="viewStyle"></span>
+        </p>
+      </div>
+    </div>
+
+    <div id="recommendations"></div>
+  </div>
+</div>
+
+<div class="modal" id="uploadModal">
+  <div class="modal-content upload-content">
+
+    <button class="close" onclick="closeUploadModal()">×</button>
+
+    <h2>Add Clothing</h2>
+    <p>Add an item to your digital wardrobe.</p>
+
+    <div class="upload-options" id="uploadOptions">
+
+      <div class="upload-option" onclick="startCamera()">
+        <div class="upload-icon">📷</div>
+        <h3>Scan with Camera</h3>
+        <p>Use your camera to scan a clothing item.</p>
       </div>
 
-      <div class="checkin-card">
-        <input type="file" id="outfitInput" accept="image/*" hidden>
-        <div class="upload-area" id="uploadArea">
-          <div class="camera-icon"><img src="Cam-icon.jpeg" alt="Upload outfit"></div>
-          <h3>Add Today's Outfit</h3>
-          <p>Take a photo or upload one from your device.</p>
-          <div class="outfit-buttons">
-            <button type="button" id="chooseOutfitButton">CHOOSE PHOTO</button>
-            <button type="button" id="openCameraButton">OPEN CAMERA</button>
-          </div>
-          <div id="cameraSection" class="camera-section" style="display:none;">
-            <video id="cameraVideo" autoplay playsinline muted></video>
-            <div class="camera-buttons">
-              <button type="button" id="takePhotoButton">TAKE PHOTO</button>
-              <button type="button" id="closeCameraButton">CLOSE CAMERA</button>
-            </div>
-            <canvas id="cameraCanvas" style="display:none;"></canvas>
-          </div>
-        </div>
-        <div class="outfit-preview" id="outfitPreview" style="display:none;">
-          <img id="outfitImage" alt="Today's outfit">
-          <div class="outfit-buttons">
-            <button type="button" id="analyseOutfitButton">AI CHECK MY OUTFIT</button>
-            <button type="button" id="changeOutfitButton">CHANGE PHOTO</button>
-          </div>
-        </div>
+      <div class="upload-option" onclick="chooseFile()">
+        <div class="upload-icon">🖼️</div>
+        <h3>Upload from Device</h3>
+        <p>Choose a photo from your device.</p>
       </div>
-    </section>
 
-    <section class="ai-result-section" id="aiResultSection" style="display:none;">
-      <p class="small-title">E-COUTURE AI VISION</p>
-      <h2>Your Outfit Check</h2>
-      <p class="ai-intro">AI will suggest possible matches from your Digital Closet. You stay in control by confirming the result.</p>
-      <div id="outfitResult"></div>
-    </section>
+    </div>
 
-    <section class="challenge-section">
-      <div class="challenge-text">
-        <p class="small-title">YOUR ECO CHALLENGE</p>
-        <h2>Give an old favourite another day out.</h2>
-        <p id="ecoChallenge">Complete your first outfit check-in to unlock a personalised challenge.</p>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+
+    <div class="camera-area" id="cameraArea">
+      <video id="cameraVideo" autoplay playsinline></video>
+
+      <div class="camera-buttons">
+        <button onclick="capturePhoto()">📸 Capture</button>
+        <button onclick="stopCamera()">Cancel</button>
       </div>
-      <div class="challenge-icon"><img src="Recycle-icon.jpeg" alt="Eco challenge"></div>
-    </section>
-  </main>
-  <script src="ecostreak.js"></script>
+    </div>
+
+    <div class="upload-form" id="uploadForm">
+
+      <img id="previewImage" class="preview-image" src="" alt="Preview">
+
+     
+<div class="form-group">
+  <label>Clothing Name</label>
+  <input
+    id="clothingName"
+    placeholder="e.g. Black Cargo Pants"
+  >
+</div>
+
+<div class="form-group">
+  <label>Clothing Type</label>
+  <input
+    type="text"
+    id="clothingType"
+    placeholder="e.g. Shirt, jeans, sneakers..."
+  >
+</div>
+
+<div class="form-group">
+  <label>Condition / Issue</label>
+  <input
+    type="text"
+    id="condition"
+    placeholder="e.g. Good condition, small stain..."
+  >
+</div>
+
+<div class="form-group">
+  <label>Preferred Style</label>
+  <input
+    type="text"
+    id="preferredStyle"
+    placeholder="e.g. Casual, formal, streetwear..."
+  >
+</div>
+
+<button class="add-button" onclick="addClothing()">
+  + Add to Digital Wardrobe
+</button>
+
+    </div>
+  </div>
+</div>
+ 
+   <script src="./closet3.js"></script>
 </body>
 </html>
