@@ -1005,6 +1005,167 @@ Return ONLY valid JSON in exactly this format:
   }
 });
 
+/* =========================================
+   ECOCHECK — "DO I NEED THIS?" SCANNER
+========================================= */
+
+app.post("/api/ecocheck-analyse", async (req, res) => {
+  try {
+    const { image, wardrobe } = req.body;
+
+    if (!image) {
+      return res.status(400).json({
+        error: "No photo was provided."
+      });
+    }
+
+    const match = String(image).match(
+      /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/
+    );
+
+    if (!match) {
+      return res.status(400).json({
+        error: "The image format is not supported."
+      });
+    }
+
+    const wardrobeList = (Array.isArray(wardrobe) ? wardrobe : [])
+      .slice(0, 200)
+      .map(item => ({
+        id: String(item.id),
+        name: String(item.name || "").slice(0, 80),
+        category: String(item.category || "").slice(0, 40),
+        condition: String(item.condition || "").slice(0, 80)
+      }));
+
+    const prompt = `
+You are E-Couture EcoCheck, a friendly assistant that helps people
+avoid buying clothes they don't really need.
+
+The user is thinking about BUYING the clothing item in the photo.
+The photo may be taken in a shop or be a screenshot from a shopping website.
+
+The user's Digital Closet inventory is:
+${JSON.stringify(wardrobeList)}
+
+The inventory has item names, categories and conditions, not photos,
+so any match is a suggestion, not a certainty.
+
+YOUR TASK:
+1. Identify the item in the photo in a few words
+   (for example "Black cropped denim jacket").
+2. Find up to 3 items in the inventory that do the same job or give a
+   similar look. Only use IDs that exist in the inventory.
+3. Suggest up to 3 outfits the user can ALREADY make with inventory items
+   that give a look close to the new item. Name the inventory items in
+   each outfit. Never include the new item in these outfits.
+4. Choose a verdict:
+   "similar" = the user already owns something that does the same job
+   "think"   = they own something partly similar, or it's hard to tell
+   "gap"     = nothing in their closet does this job
+   If the inventory is empty, the verdict must be "think", and
+   "similar" and "outfits" must be empty lists.
+5. Write a summary of one or two sentences explaining the verdict.
+6. Give 3 short questions or tips to think about before buying, for example
+   whether they will wear it at least 30 times, whether it goes with
+   what they own, or whether they could find it second-hand.
+
+RULES:
+- If the photo does not show a clothing item, shoes or an accessory, or it is
+  too unclear to tell, set "readable" to false and explain in "message".
+- Be friendly and never make the user feel guilty.
+- Do not recommend specific shops or brands.
+- Do not use Markdown.
+
+Return ONLY valid JSON in exactly this format:
+{
+  "readable": true,
+  "message": "",
+  "item": "",
+  "verdict": "think",
+  "summary": "",
+  "similar": [
+    { "id": "exact inventory ID", "reason": "Why it is similar" }
+  ],
+  "outfits": ["", ""],
+  "tips": ["", "", ""]
+}
+`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: [{
+        role: "user",
+        parts: [
+          { text: prompt },
+          {
+            inlineData: {
+              mimeType: match[1],
+              data: match[2]
+            }
+          }
+        ]
+      }],
+      config: {
+        responseMimeType: "application/json"   // asks Gemini for pure JSON
+      }
+    });
+
+    const raw = response.text
+      .replace(/```json/gi, "")
+      .replace(/```/g, "")
+      .trim();
+
+    const result = JSON.parse(raw);
+
+    /* Keep only the fields the page expects, in safe sizes */
+    const text = value =>
+      typeof value === "string" ? value.trim().slice(0, 400) : "";
+
+    const list = (value, max) =>
+      Array.isArray(value)
+        ? value.map(text).filter(Boolean).slice(0, max)
+        : [];
+
+    const allowed = new Set(wardrobeList.map(item => item.id));
+    const emptyCloset = wardrobeList.length === 0;
+
+    const similar = emptyCloset ? [] : (Array.isArray(result.similar) ? result.similar : [])
+      .filter(item => item && allowed.has(String(item.id)))
+      .slice(0, 3)
+      .map(item => ({
+        id: String(item.id),
+        reason: text(item.reason)
+      }));
+
+    let verdict = ["similar", "think", "gap"].includes(result.verdict)
+      ? result.verdict
+      : "think";
+
+    if (emptyCloset) verdict = "think";
+
+    res.json({
+      readable: result.readable !== false,
+      message: text(result.message),
+      item: text(result.item).slice(0, 80),
+      verdict,
+      summary: text(result.summary),
+      similar,
+      outfits: emptyCloset ? [] : list(result.outfits, 3),
+      tips: list(result.tips, 3)
+    });
+
+  } catch (error) {
+    console.error("========== ECOCHECK ERROR ==========");
+    console.error(error);
+    console.error("====================================");
+
+    res.status(500).json({
+      error: "EcoCheck could not check this item."
+    });
+  }
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`eCouture is running on port ${PORT}`);
 });
