@@ -137,6 +137,11 @@ res.json({
 
 app.post("/api/analyse-style", async (req, res) => {
 
+  const styles = [
+    "y2k", "streetwear", "casual", "chic",
+    "elegant", "sporty", "minimalist", "preppy"
+  ];
+
   try {
 
     const {
@@ -146,9 +151,9 @@ app.post("/api/analyse-style", async (req, res) => {
       description
     } = req.body;
 
-    const answersText = answers
+    const answersText = (Array.isArray(answers) ? answers : [])
       .map((answer, index) =>
-        `Answer ${index + 1}: ${answer}`
+        `Answer ${index + 1}: ${String(answer ?? "").slice(0, 200)}`
       )
       .join("\n");
 
@@ -216,20 +221,50 @@ Do not include an explanation.
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash-lite",
-      contents: prompt
+      contents: prompt,
+      config: {
+        responseMimeType: "application/json"   // asks Gemini for pure JSON
+      }
     });
 
-    let text = response.text.trim();
-
-    // Remove markdown code fences if Gemini adds them
-    text = text
-      .replace(/```json/g, "")
+    let text = response.text
+      .replace(/```json/gi, "")
       .replace(/```/g, "")
       .trim();
 
-    const styleProfile = JSON.parse(text);
+    // keep only the { ... } part, in case Gemini adds words around it
+    text = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
 
-    res.json(styleProfile);
+    const parsed = JSON.parse(text);
+
+    // read the 8 scores even if Gemini writes "Y2K" or "Streetwear"
+    const found = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      found[key.toLowerCase().replace(/[^a-z0-9]/g, "")] = Number(value) || 0;
+    }
+
+    const scores = {};
+    for (const style of styles) {
+      scores[style] = Math.max(0, found[style] || 0);
+    }
+
+    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+
+    if (total <= 0) {
+      throw new Error("Gemini returned no style scores.");
+    }
+
+    // make sure the percentages always add up to exactly 100
+    let sum = 0;
+    for (const style of styles) {
+      scores[style] = Math.round((scores[style] / total) * 100);
+      sum += scores[style];
+    }
+
+    const topStyle = styles.reduce((a, b) => (scores[b] > scores[a] ? b : a));
+    scores[topStyle] += 100 - sum;
+
+    res.json(scores);
 
   } catch (error) {
 
@@ -237,8 +272,15 @@ Do not include an explanation.
     console.error(error);
     console.error("==========================================");
 
-    res.status(500).json({
-      error: "The AI could not analyse your style."
+    // Gemini's free plan has a limit on how many requests you can send
+    const busy =
+      error?.status === 429 ||
+      /RESOURCE_EXHAUSTED|quota|rate limit/i.test(String(error?.message));
+
+    res.status(busy ? 429 : 500).json({
+      error: busy
+        ? "The AI is busy right now. Please try again in a minute."
+        : "The AI could not analyse your style."
     });
 
   }
