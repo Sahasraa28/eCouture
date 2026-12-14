@@ -83,6 +83,7 @@ document.addEventListener("click", e => {
 
   if (current === 1) {
     gender = answer.dataset.value;
+    createQuestions();   // outfit answers depend on the collection
   }
 });
 
@@ -91,8 +92,8 @@ document.addEventListener("click", e => {
 
 function createQuestions() {
 
-  // Teens and adults share the same answers
-  const older = {
+  // Answers depend on the style collection chosen in question 2
+  const female = {
     outfitAnswers: [
       ["y2k", "Low-rise jeans, baby tee & butterfly clips"],
       ["coquette", "Lace top, skirt with bows & ballet flats"],
@@ -160,7 +161,119 @@ function createQuestions() {
     ]
   };
 
-  const data = older;
+  const male = {
+    outfitAnswers: [
+      ["y2k", "Baggy jeans, graphic tee & chunky trainers"],
+      ["grunge", "Flannel shirt, ripped jeans & combat boots"],
+      ["streetwear", "Oversized hoodie, cargos & chunky sneakers"],
+      ["oldmoney", "Cable-knit jumper, chinos & loafers"],
+      ["darkacademia", "Turtleneck, wool trousers & tweed blazer"],
+      ["boho", "Linen shirt, relaxed trousers & sandals"],
+      ["preppy", "Polo shirt, chinos & white sneakers"],
+      ["sporty", "Matching tracksuit & running shoes"]
+    ],
+
+    accessoryAnswers: [
+      ["y2k", "Tinted sunglasses & a bucket hat"],
+      ["grunge", "Chunky silver rings & a wallet chain"],
+      ["streetwear", "Crossbody bag & a cap"],
+      ["oldmoney", "Leather belt & a classic watch"],
+      ["darkacademia", "Leather satchel & round glasses"],
+      ["boho", "Beaded bracelets & a woven bag"],
+      ["minimalist", "One simple watch, nothing else"],
+      ["sporty", "Sports watch & a gym bag"]
+    ],
+
+    fitAnswers: [
+      ["y2k", "Baggy bottoms + fitted tee"],
+      ["grunge", "Layered, loose and a bit undone"],
+      ["streetwear", "Oversized everything"],
+      ["oldmoney", "Tailored and polished"],
+      ["darkacademia", "Smart layers: shirt, knit & blazer"],
+      ["boho", "Flowy and relaxed"],
+      ["minimalist", "Clean lines, nothing extra"],
+      ["sporty", "Stretchy and easy to move in"]
+    ],
+
+    jacketAnswers: [
+      ["y2k", "Retro racing jacket"],
+      ["grunge", "Worn leather jacket or flannel overshirt"],
+      ["streetwear", "Puffer or oversized bomber"],
+      ["oldmoney", "Camel wool overcoat"],
+      ["darkacademia", "Tweed blazer"],
+      ["cottagecore", "Chunky knitted cardigan"],
+      ["preppy", "Varsity jacket"],
+      ["sporty", "Zip-up track jacket"]
+    ],
+
+    colourAnswers: [
+      ["y2k", "Bright blue, silver & bold graphics"],
+      ["grunge", "Black, charcoal & deep red"],
+      ["streetwear", "Black, grey & olive"],
+      ["oldmoney", "Navy, camel, cream & white"],
+      ["darkacademia", "Brown, burgundy & forest green"],
+      ["cottagecore", "Sage green, cream & earthy browns"],
+      ["boho", "Rust, mustard & earthy tones"],
+      ["minimalist", "White, beige & grey"]
+    ],
+
+    priorityAnswers: [
+      ["y2k", "Being bold and fun"],
+      ["grunge", "Looking effortlessly cool"],
+      ["streetwear", "Making a statement"],
+      ["oldmoney", "Looking timeless and classy"],
+      ["darkacademia", "Looking smart and thoughtful"],
+      ["minimalist", "Keeping things simple"],
+      ["sporty", "Comfort and moving freely"],
+      ["preppy", "Looking neat and put-together"]
+    ]
+  };
+
+  // Gender-neutral: its own outfits, accessories and priorities;
+  // fit, jackets and colours are the same as the female collection
+  const neutral = {
+    outfitAnswers: [
+      ["y2k", "Baggy jeans, baby tee & chunky trainers"],
+      ["coquette", "Soft pastel knit with ribbon details & loafers"],
+      ["grunge", "Flannel shirt, ripped jeans & combat boots"],
+      ["streetwear", "Oversized hoodie, cargos & chunky sneakers"],
+      ["oldmoney", "Cable-knit jumper, tailored trousers & loafers"],
+      ["darkacademia", "Turtleneck, plaid trousers & tweed blazer"],
+      ["cottagecore", "Linen shirt, cardigan & wide-leg trousers"],
+      ["sporty", "Matching tracksuit & running shoes"]
+    ],
+
+    accessoryAnswers: [
+      ["y2k", "Tinted sunglasses & a mini shoulder bag"],
+      ["coquette", "Ribbon hair clip & pearl details"],
+      ["grunge", "Chunky silver rings & a chain"],
+      ["streetwear", "Crossbody bag & a cap"],
+      ["oldmoney", "Leather belt & a classic watch"],
+      ["boho", "Layered beaded jewellery & a woven bag"],
+      ["minimalist", "One simple watch, nothing else"],
+      ["preppy", "Smart tote bag or a headband"]
+    ],
+
+    fitAnswers: female.fitAnswers,
+
+    jacketAnswers: female.jacketAnswers,
+
+    colourAnswers: female.colourAnswers,
+
+    priorityAnswers: [
+      ["y2k", "Being bold and fun"],
+      ["coquette", "Feeling soft and romantic"],
+      ["grunge", "Looking effortlessly cool"],
+      ["streetwear", "Making a statement"],
+      ["oldmoney", "Looking timeless and elegant"],
+      ["minimalist", "Keeping things simple"],
+      ["sporty", "Comfort and moving freely"],
+      ["preppy", "Looking neat and put-together"]
+    ]
+  };
+
+  const sets = { female, male, neutral };
+  const data = sets[gender] || neutral;
 
   Object.entries(data).forEach(([id, options]) => {
     addAnswers(id, options);
