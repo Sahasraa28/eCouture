@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-  <title>Impact</title>
+  <title>Impact | E-couture</title>
+  <meta name="description" content="How fast fashion affects the planet, the UAE's textile waste challenge, and a forecast of the waste E-couture users could keep out of landfill.">
   <link rel="stylesheet" href="impact.css">
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navbar.css">
@@ -52,6 +53,13 @@
       It's time to change how we <b>shop and style.</b>
     </p>
 
+    <p class="hero-source">
+      Child labour sources:
+      <a href="https://international-partnerships.ec.europa.eu/news-and-events/stories/are-clothes-you-are-wearing-free-child-labour_en" target="_blank" rel="noopener">European Commission</a>
+      and
+      <a href="https://www.oecd.org/en/publications/2019/02/ending-child-labour-forced-labour-and-human-trafficking-in-global-supply-chains_b7bbbe62.html" target="_blank" rel="noopener">ILO, OECD, IOM &amp; UNICEF (2019)</a>
+    </p>
+
   </div>
 
 
@@ -76,7 +84,7 @@
     </p>
 
     <h2>
-      Fashion Waste in <i>2025</i>
+      Fashion Waste <i>Every Year</i>
     </h2>
 
     <p class="monitor-intro">
@@ -145,6 +153,164 @@
   </div>
 
 </section>
+
+<!-- =========================
+     CLOSER TO HOME: THE UAE
+========================= -->
+
+<section class="uae-impact">
+
+  <div class="section-heading">
+    <p class="monitor-small-title">CLOSER TO HOME</p>
+    <h2>The UAE's <i>textile challenge</i></h2>
+    <p class="monitor-intro">
+      In June 2026 the UAE launched Naseej, the National Initiative for
+      Textile Circularity, to keep clothing out of landfill.
+    </p>
+  </div>
+
+  <div class="uae-stats">
+    <div class="uae-stat">
+      <span>220,000</span>
+      <p>tonnes of textile waste produced in the UAE every year</p>
+    </div>
+    <div class="uae-stat">
+      <span>80%</span>
+      <p>of waste to be kept out of landfill by 2031</p>
+    </div>
+    <div class="uae-stat">
+      <span>&asymp; 18 kg</span>
+      <p>of textile waste for every UAE resident each year</p>
+    </div>
+  </div>
+
+  <h3 class="uae-subheading">How E-couture supports Naseej</h3>
+
+  <div class="naseej-actions">
+    <div class="naseej-action">
+      <strong>Buy fewer, better clothes</strong>
+      <p><a href="ecoscanner.html#ecocheck">EcoCheck</a> shows you what you already own before you buy something new.</p>
+    </div>
+    <div class="naseej-action">
+      <strong>Repair and reimagine</strong>
+      <p>The <a href="closet3.html#tailor">AI Tailor</a> suggests repairs and upcycles, and <a href="ecoscanner.html">EcoTag</a> helps clothes last longer.</p>
+    </div>
+    <div class="naseej-action">
+      <strong>Donate with purpose</strong>
+      <p>Coming next: a map of donation points near you.</p>
+    </div>
+    <div class="naseej-action">
+      <strong>Recycle</strong>
+      <p>EcoTag tells you how easy each fabric is to recycle.</p>
+    </div>
+  </div>
+
+  <p class="globe-source">
+    Sources: Naseej figures &ndash;
+    <a href="https://www.khaleejtimes.com/uae/uae-targets-80-waste-diversion-landfill-2031-textile-recycling" target="_blank" rel="noopener">Khaleej Times</a> and
+    <a href="https://www.thenationalnews.com/news/uae/2026/06/01/uae-launches-plan-to-tackle-220000-tonnes-of-wasted-clothing-a-year/" target="_blank" rel="noopener">The National</a> (June 2026) &middot;
+    UAE population of 12.06 million in 2025 &ndash; Federal Competitiveness and Statistics Centre, via
+    <a href="https://www.gulftoday.ae/news/2026/11/15/uae-population-crosses-12m-in-2025-records-7-increase-from-2024" target="_blank" rel="noopener">Gulf Today</a>
+  </p>
+
+</section>
+
+
+<!-- =========================
+     IMPACT FORECAST
+========================= -->
+
+<section class="impact-forecast" id="forecast">
+
+  <div class="section-heading">
+    <p class="monitor-small-title">E-COUTURE IMPACT FORECAST</p>
+    <h2>What if more people <i>used E-couture?</i></h2>
+    <p class="monitor-intro">
+      Move the sliders to predict how much textile waste E-couture users
+      could keep out of landfill.
+    </p>
+  </div>
+
+  <div class="forecast-layout">
+
+    <div class="forecast-controls">
+
+      <div class="forecast-region" role="group" aria-label="Region">
+        <button type="button" data-region="uae" aria-pressed="true">UAE</button>
+        <button type="button" data-region="world" aria-pressed="false">World</button>
+      </div>
+
+      <div class="forecast-control">
+        <label for="usersInput">
+          E-couture users
+          <output id="usersOut" for="usersInput"></output>
+        </label>
+        <input type="range" id="usersInput" min="0" max="1000" step="1" value="500">
+        <div class="forecast-presets" id="presets"></div>
+      </div>
+
+      <div class="forecast-control">
+        <label for="adoptInput">
+          Users who change their habits
+          <output id="adoptOut" for="adoptInput"></output>
+        </label>
+        <input type="range" id="adoptInput" min="10" max="100" step="5" value="50">
+        <p class="control-hint">Replace this with your pilot result.</p>
+      </div>
+
+      <div class="forecast-control">
+        <label for="cutInput">
+          Waste cut by wearing clothes longer
+          <output id="cutOut" for="cutInput"></output>
+        </label>
+        <input type="range" id="cutInput" min="20" max="30" step="1" value="25">
+        <p class="control-hint">Research by WRAP: wearing clothes 9 months longer cuts their waste footprint by 20&ndash;30%.</p>
+      </div>
+
+      <div class="forecast-control">
+        <label for="growthInput">
+          User growth per year
+          <output id="growthOut" for="growthInput"></output>
+        </label>
+        <input type="range" id="growthInput" min="0" max="200" step="10" value="50">
+      </div>
+
+    </div>
+
+    <div class="forecast-results" aria-live="polite">
+
+      <div class="forecast-big">
+        <span id="tonnesYear">0</span>
+        <p>tonnes of textile waste kept out of landfill in year 1</p>
+      </div>
+
+      <p class="forecast-share" id="shareText"></p>
+
+      <h3>5-year forecast</h3>
+      <div class="forecast-bars" id="forecastBars"></div>
+      <p class="forecast-total" id="totalText"></p>
+
+    </div>
+
+  </div>
+
+  <p class="estimate-note">
+    How it's calculated: users &times; textile waste per person &times; share of users
+    who change their habits &times; waste cut. Waste per person: UAE 220,000 tonnes
+    &divide; 12.06 million people &asymp; 18.2 kg; world 92 million tonnes &divide;
+    8.2 billion people &asymp; 11.2 kg. This is a prediction, not a measurement.
+  </p>
+
+  <p class="globe-source">
+    Sources: UAE &ndash; Naseej (2026) and FCSC (2025) &middot;
+    World &ndash; UN-Habitat (2025) and
+    <a href="https://www.un.org/en/node/219445" target="_blank" rel="noopener">UN World Population Prospects 2024</a> &middot;
+    Waste cut &ndash;
+    <a href="https://sustainablebrands.com/read/trending-while-wrap-scottish-designers-tout-merits-of-durable-fashion-mango-has-a-different-idea" target="_blank" rel="noopener">WRAP Clothing Durability Report (UK)</a>
+  </p>
+
+</section>
+
 
   <!-- =========================
      GLOBAL FASHION WASTE GLOBE
@@ -315,6 +481,12 @@ Sources: Global – UN-Habitat (2025) · China – AP News, citing government st
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
 <script src="impact.js"></script>
+<script src="impact-forecast.js"></script>
+
+<footer class="site-footer">
+  <span>E-couture &middot; A student project for SDG 12 &middot; For ages 13+</span>
+  <a href="privacy.html">Privacy &amp; safety</a>
+</footer>
 
 </body>
 </html>
