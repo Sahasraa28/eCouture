@@ -5,58 +5,20 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: linear-gradient(to right, #7e9f94, #c9a7a1);
-  
 }
-/* NAVBAR */
-.navbar {
-  width: 90%;
-  margin: 25px auto;
-  padding: 15px 35px;
-  background: #e1e1e1;
-  border-radius: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,.08);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.logo-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.logo-text {
-  width: 155px;
-  height: auto;
-  object-fit: contain;
-}
-.navbar nav {
-  display: flex;
-  gap: 30px;
-}
-.navbar a {
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-.navbar a:hover {
-  color: rgba(225, 225, 225, 0.7);
-}
+
+/* NAVBAR styles now live in navbar.css */
+
 /* QUIZ */
 .quiz {
-   width: 90%;
+  width: 90%;
   max-width: 900px;
   margin: 40px auto;
-  background: rgba(255, 255, 255, 0.12); 
+  background: rgba(255, 255, 255, 0.12);
   color: white;
   padding: 55px;
   border-radius: 25px;
-  backdrop-filter: blur(10px); 
+  backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0,0,0,.15);
 }
 .quiz h1 {
@@ -199,15 +161,6 @@ button:hover {
 }
 /* MOBILE */
 @media (max-width: 700px) {
-  .navbar {
-    flex-direction: column;
-    gap: 15px;
-  }
-  .navbar nav {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
   .quiz {
     padding: 30px 20px;
   }
