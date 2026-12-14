@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Features | E-couture</title>
-<meta name="description" content="Six ways E-couture helps you wear, repair and restyle the clothes you already own.">
+<meta name="description" content="Explore E-couture's features: a digital closet, AI tailor and stylist, a style quiz and EcoStreak, all built to help you rewear what you already own.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="features.css">
 </head>
 <body>
@@ -28,77 +28,89 @@
 </header>
 
 <main class="features">
-    <div class="intro">
-        <h1>Six ways to wear what you already own.</h1>
+    <div class="features-intro">
+        <span class="tag">WHAT WE OFFER</span>
+        <h1>Fashion, but <span>more sustainable.</span></h1>
         <p>
-            Every feature works with the clothes in your wardrobe.
-            None of them asks you to buy anything.
+            Discover simple ways to make the most of your wardrobe
+            while reducing fashion waste.
         </p>
     </div>
 
-    <!-- Each feature is a swing tag hanging from a stitched thread -->
-    <ul class="rail">
-        <li class="tag-wrap">
-            <article class="tag">
-                <h2>Digital Closet</h2>
-                <p>Photograph your clothes to build a closet you can browse anywhere, with ideas for repairing and reusing each piece.</p>
-                <p class="needs"><span>You'll need</span> photos of your clothes</p>
-                <a href="closet3.html">Open your closet</a>
-            </article>
-        </li>
-        <li class="tag-wrap">
-            <article class="tag">
-                <h2>Style Quiz</h2>
-                <p>Answer nine quick questions to find the name of your style, then see how to wear it with what you own.</p>
-                <p class="needs"><span>You'll need</span> a couple of minutes</p>
-                <a href="quiz.html">Take the quiz</a>
-            </article>
-        </li>
-        <li class="tag-wrap">
-            <article class="tag">
-                <h2>AI Tailor</h2>
-                <p>Got a stain, a hole or a piece you never wear? Upload it and get ideas to repair, restyle or upcycle it.</p>
-                <p class="needs"><span>You'll need</span> a photo of the piece</p>
-                <a href="closet3.html#tailor">Fix a piece</a>
-            </article>
-        </li>
-        <li class="tag-wrap">
-            <article class="tag">
-                <h2>AI Stylist</h2>
-                <p>Tell it where you're going and it puts together an outfit from clothes already in your closet.</p>
-                <p class="needs"><span>You'll need</span> a few pieces in your closet</p>
-                <a href="closet3.html#stylist">Style an outfit</a>
-            </article>
-        </li>
-        <li class="tag-wrap">
-            <article class="tag">
-                <h2>EcoStreak</h2>
-                <p>Snap what you're wearing each day. Rewearing pieces from your closet keeps your streak going.</p>
-                <p class="needs"><span>You'll need</span> today's outfit</p>
-                <a href="ecostreak.html">Check in today</a>
-            </article>
-        </li>
-        <li class="tag-wrap">
-            <article class="tag">
-                <h2>Chat with us</h2>
-                <p>Ask about styling, repairs or shopping more responsibly, or tell us what we should improve.</p>
-                <p class="needs"><span>You'll need</span> an email address</p>
-                <a href="chatwithus.html">Ask us something</a>
-            </article>
-        </li>
-    </ul>
+    <div class="feature-grid">
+        <article class="feature-card">
+            <img class="photo" src="feature-closet.jpg" alt="Clothes hanging on a rail" loading="lazy">
+            <h2>Digital Closet</h2>
+            <p>
+                Upload your clothes and discover simple ways
+                to repair and reuse them.
+            </p>
+            <a href="closet3.html">Explore →</a>
+        </article>
 
-    <!-- SDG 12 GAME: styled like a sewn-on patch -->
-    <section class="patch" aria-labelledby="game-title">
-        <h2 id="game-title">Make the sustainable choice</h2>
-        <p class="patch-sub">Three questions on SDG 12: responsible consumption and production.</p>
+        <article class="feature-card">
+            <img class="photo" src="feature-quiz.jpg" alt="An outfit laid out flat" loading="lazy">
+            <h2>Style Quiz</h2>
+            <p>
+                Discover your personal style and learn how
+                to make the most of what you already own.
+            </p>
+            <a href="quiz.html">Take Quiz →</a>
+        </article>
+
+        <article class="feature-card">
+            <img class="photo" src="feature-tailor.jpg" alt="Hands mending a garment with needle and thread" loading="lazy">
+            <h2>AI Tailor</h2>
+            <p>
+                Upload pieces to your Digital Closet and let our AI tailor
+                show you how to repair, reuse or upcycle them.
+            </p>
+            <a href="closet3.html#tailor">Use AI Tailor →</a>
+        </article>
+
+        <article class="feature-card">
+            <img class="photo" src="feature-stylist.jpg" alt="Person trying on an outfit in front of a mirror" loading="lazy">
+            <h2>AI Stylist</h2>
+            <p>
+                Our AI stylist builds outfits for any occasion
+                from clothes already in your closet.
+            </p>
+            <a href="closet3.html#stylist">Use AI Stylist →</a>
+        </article>
+
+        <article class="feature-card">
+            <img class="photo" src="feature-ecostreak.jpg" alt="Person showing off today's outfit" loading="lazy">
+            <h2>EcoStreak</h2>
+            <p>
+                Upload today's outfit and our AI matches it to pieces
+                in your closet. Rewear to keep your streak going!
+            </p>
+            <a href="ecostreak.html">Update Streak →</a>
+        </article>
+
+        <article class="feature-card">
+            <img class="photo" src="feature-chat.jpg" alt="Friends talking about clothes" loading="lazy">
+            <h2>Chat with us</h2>
+            <p>
+                Need styling tips or want to share feedback?
+                We'd love to hear from you.
+            </p>
+            <a href="chatwithus.html">Talk to Us →</a>
+        </article>
+    </div>
+
+    <!-- SDG 12 GAME -->
+    <section class="game" aria-labelledby="game-title">
+        <span class="tag">SDG 12 CHALLENGE</span>
+        <h2 id="game-title">Make the Sustainable Choice</h2>
+        <p class="game-sub">Test your sustainable fashion knowledge!</p>
 
         <p class="progress" id="progress"></p>
         <p class="question" id="q"></p>
         <div id="answers"></div>
         <p id="feedback" aria-live="polite"></p>
         <div class="game-controls">
-            <button type="button" id="next" hidden>Next question</button>
+            <button type="button" id="next" hidden>Next →</button>
             <button type="button" id="restart" hidden>Play again</button>
         </div>
     </section>
@@ -163,25 +175,27 @@ function answer(i) {
 
     if (i === item.answer) {
         score++;
-        els.feedback.textContent = "Right. " + item.tip;
+        els.feedback.textContent = "Nice choice! " + item.tip;
     } else {
         buttons[i].classList.add("wrong");
         els.feedback.textContent = "Not quite. " + item.tip;
     }
 
-    els.next.textContent = n < questions.length - 1 ? "Next question" : "See my score";
+    els.next.textContent = n < questions.length - 1 ? "Next →" : "See my score →";
     els.next.hidden = false;
     els.next.focus();
 }
 
 function finish() {
     els.progress.textContent = "";
-    els.q.textContent = `You scored ${score} out of ${questions.length}.`;
+    els.q.textContent = "Game complete!";
     els.answers.innerHTML = "";
     els.next.hidden = true;
-    els.feedback.textContent = score === questions.length
-        ? "Every answer was the sustainable one."
-        : "Every repair and rewear counts. Want another go?";
+    els.feedback.textContent =
+        `You scored ${score}/${questions.length}. ` +
+        (score === questions.length
+            ? "You're a sustainable fashion pro!"
+            : "Every repair and rewear counts. Try again?");
     els.restart.hidden = false;
     els.restart.focus();
 }
