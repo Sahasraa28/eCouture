@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My eCloset</title>
   <link rel="stylesheet" href="closet3.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
 </head> 
 
 <body>
 
 <header class="navbar">
-
-    <div class="brand">
-    <img src="logo.jpeg" class="logo-icon" alt="E-couture logo">
-    <img src="logo2.jpeg" class="logo-text" alt="E-couture">
-  </div>
-
-  <nav> 
-    <a href="index.html">Home</a>
-    <a href="closet3.html">Digital Closet</a>
-    <a href="ecostreak.html">EcoStreak</a>
-    <a href="features.html">Features</a>
-    <a href="impact.html">Impact</a>
-    <a href="quiz.html">Style Quiz</a>
-    <a href="chatwithus.html">Chat with us</a>
-  </nav>
+    <a href="index.html" class="brand" aria-label="E-couture home">
+        <img src="logo.jpeg" class="logo-icon" alt="">
+        <img src="logo2.jpeg" class="logo-text" alt="E-couture">
+    </a>
+    <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="closet3.html" aria-current="page">Digital Closet</a>
+        <a href="ecostreak.html">EcoStreak</a>
+        <a href="features.html">Features</a>
+        <a href="impact.html">Impact</a>
+        <a href="quiz.html">Style Quiz</a>
+        <a href="chatwithus.html">Chat with us</a>
+    </nav>
 </header>
 
 <h1>Digital Wardrobe</h1>
@@ -39,7 +39,7 @@
 
 </div>
   
-<section class="ai-stylist">
+<section class="ai-stylist" id="stylist">
 
   <div class="ai-stylist-heading">
     <p class="ai-small-title">E-COUTURE AI</p>
@@ -83,7 +83,7 @@
 
 </section>
 
-<main class="main">
+<main class="main" id="tailor">
   <div class="top">
     <input class="search" id="searchInput" placeholder="Search clothes...">
     <button id="uploadButton">+ Upload Clothing</button>
@@ -210,6 +210,10 @@
 <button class="add-button" onclick="addClothing()">
   + Add to Digital Wardrobe
 </button>
+
+    </div>
+  </div>
+</div>
  
    <script src="./closet3.js"></script>
 </body>
