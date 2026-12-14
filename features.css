@@ -159,6 +159,37 @@ button:focus-visible {
     color: var(--card);
 }
 
+/* WIDE CARD (EcoScanner): spans the whole grid, photo beside the text */
+
+.feature-card.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: center;
+    text-align: left;
+    padding: 18px 40px 18px 18px;
+}
+
+.feature-card.wide .photo {
+    aspect-ratio: 4 / 3;
+}
+
+.feature-card.wide h2 {
+    margin-top: 0;
+}
+
+.feature-card.wide p {
+    margin: 0 0 22px;
+    max-width: 560px;
+}
+
+.wide-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 /* GAME */
 
 .game {
@@ -256,6 +287,25 @@ button:focus-visible {
 
     .feature-grid {
         grid-template-columns: 1fr;
+    }
+
+    .feature-card.wide {
+        grid-template-columns: 1fr;
+        gap: 0;
+        text-align: center;
+        padding: 18px 18px 30px;
+    }
+
+    .feature-card.wide h2 {
+        margin-top: 22px;
+    }
+
+    .feature-card.wide p {
+        margin: 0 8px 22px;
+    }
+
+    .wide-links {
+        justify-content: center;
     }
 
     .features-intro {
