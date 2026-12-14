@@ -1,116 +1,185 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Outfit Check-In | E-Couture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="ecostreak.css">
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navbar.css">
-</head>
-<body>
- 
-<!-- NAVBAR -->
+/* E-COUTURE OUTFIT CHECK-IN — CLEAN STYLES */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "DM Sans", sans-serif; background: linear-gradient(to right, #7e9f94, #c9a7a1); color: #253c35; }
+h1, h2, h3 { font-family: "Playfair Display", serif; }
 
-<header class="navbar">
-    <a href="index.html" class="brand" aria-label="E-couture home">
-        <img src="logo.jpeg" class="logo-icon" alt="">
-        <img src="logo2.jpeg" class="logo-text" alt="E-couture">
-    </a>
-    <nav aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="closet3.html">Digital Closet</a>
-        <a href="ecostreak.html" aria-current="page">EcoStreak</a>
-        <a href="features.html">Features</a>
-        <a href="impact.html">Impact</a>
-        <a href="quiz.html">Style Quiz</a>
-        <a href="chatwithus.html">Chat with us</a>
-    </nav>
-</header>
+/* NAVBAR: styles now live in navbar.css */
 
-  <main>
-    <section class="eco-hero">
-      <div class="hero-text">
-        <p class="small-title">E-COUTURE OUTFIT CHECK-IN</p>
-        <h1>Make repeating outfits <i>worth repeating.</i></h1>
-        <p class="hero-description">Turn sustainable fashion into a daily habit. Rediscover your wardrobe, rewear your favourite pieces, and make every outfit count.</p>
-      </div>
-      
-<div class="streak-card">
+.small-title { font-family: "DM Sans", sans-serif; font-size: 12px; letter-spacing: 2.5px; font-weight: 700; margin-bottom: 14px; }
 
-  <div class="streak-icon">
-    <img src="Streak-icon.jpeg" alt="EcoStreak icon">
-  </div>
+/* HERO */
+.eco-hero {
+  width: 100%;
+  min-height: 480px;
+  padding: 65px 8% 35px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
+  gap: 50px;
+  align-items: center;
+}
 
-  <p class="streak-title">YOUR ECOSTREAK</p>
 
-  <div class="streak-number">
-    <span id="streakNumber">1</span>
-    <span class="days">DAY STREAK</span>
-  </div>
+.hero-text {
+  min-width: 0;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  padding: 45px 40px;
+  box-shadow: 0 20px 50px rgba(37, 60, 53, 0.12);
+  backdrop-filter: blur(12px);
+}
 
-  <p class="streak-message" id="streakMessage">
-    Keep your EcoStreak alive!
-  </p>
+.hero-text h1 {
+  max-width: 100%;
+  font-size: clamp(37px, 4.2vw, 63px);
+  line-height: 1.12;
+  font-weight: 400;
+}
 
-</div>
-    </section>
 
-    <section class="checkin-section">
-      <div class="section-heading">
-        <p class="small-title">TODAY'S OUTFIT CHECK-IN</p>
-        <h2>What are you wearing today?</h2>
-        <p>Upload a photo of your outfit and let E-Couture AI find clothes that may already exist in your Digital Closet.</p>
-      </div>
+.hero-description {
+  max-width: 100%;
+  margin-top: 22px;
+  font-size: 18px;
+  line-height: 1.7;
+}
 
-      <div class="checkin-card">
-        <input type="file" id="outfitInput" accept="image/*" hidden>
-        <div class="upload-area" id="uploadArea">
-          <div class="camera-icon"><img src="Cam-icon.jpeg" alt="Upload outfit"></div>
-          <h3>Add Today's Outfit</h3>
-          <p>Take a photo or upload one from your device.</p>
-          <div class="outfit-buttons">
-            <button type="button" id="chooseOutfitButton">CHOOSE PHOTO</button>
-            <button type="button" id="openCameraButton">OPEN CAMERA</button>
-          </div>
-          <div id="cameraSection" class="camera-section" style="display:none;">
-            <video id="cameraVideo" autoplay playsinline muted></video>
-            <div class="camera-buttons">
-              <button type="button" id="takePhotoButton">TAKE PHOTO</button>
-              <button type="button" id="closeCameraButton">CLOSE CAMERA</button>
-            </div>
-            <canvas id="cameraCanvas" style="display:none;"></canvas>
-          </div>
-        </div>
-        <div class="outfit-preview" id="outfitPreview" style="display:none;">
-          <img id="outfitImage" alt="Today's outfit">
-          <div class="outfit-buttons">
-            <button type="button" id="analyseOutfitButton">AI CHECK MY OUTFIT</button>
-            <button type="button" id="changeOutfitButton">CHANGE PHOTO</button>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="ai-result-section" id="aiResultSection" style="display:none;">
-      <p class="small-title">E-COUTURE AI VISION</p>
-      <h2>Your Outfit Check</h2>
-      <p class="ai-intro">AI will suggest possible matches from your Digital Closet. You stay in control by confirming the result.</p>
-      <div id="outfitResult"></div>
-    </section>
+.streak-card {
+  max-width: 390px;
+  width: 100%;
+  justify-self: center;
+  text-align: center;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(37, 60, 53, 0.12);
+  backdrop-filter: blur(12px);
+}
 
-    <section class="challenge-section">
-      <div class="challenge-text">
-        <p class="small-title">YOUR ECO CHALLENGE</p>
-        <h2>Give an old favourite another day out.</h2>
-        <p id="ecoChallenge">Complete your first outfit check-in to unlock a personalised challenge.</p>
-      </div>
-      <div class="challenge-icon"><img src="Recycle-icon.jpeg" alt="Eco challenge"></div>
-    </section>
-  </main>
-  <script src="ecostreak.js"></script>
-</body>
-</html>
+.streak-icon img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.streak-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.streak-number {
+  margin: 10px 0;
+}
+
+#streakNumber {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 82px;
+  line-height: 1;
+}
+
+.days {
+  font-size: 13px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.streak-message {
+  margin-top: 18px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+
+/* OUTFIT CHECK-IN */
+
+/* OUTFIT CHECK-IN */
+.checkin-section {
+  width: 100%;
+  padding: 60px 8% 90px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 50px;
+  align-items: stretch;
+}
+
+.section-heading {
+  min-width: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  padding: 45px 40px;
+  box-shadow: 0 15px 45px rgba(37, 60, 53, 0.1);
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 3.5vw, 48px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.section-heading > p:last-child {
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.checkin-card {
+  min-width: 0;
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 15px 45px rgba(37,60,53,.1);
+}
+
+.upload-area { min-height: 380px; width: 100%; border: 2px dashed #9db2aa; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+.camera-icon { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: #dfe9e4; border-radius: 50%; margin-bottom: 20px; }
+.camera-icon img { width: 42px; height: 42px; object-fit: contain; }
+.upload-area h3 { font-size: 28px; margin-bottom: 10px; }
+.upload-area p { color: #667770; margin-bottom: 22px; }
+.outfit-buttons, .camera-buttons { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+.upload-area button, #analyseOutfitButton, #changeOutfitButton { border: none; border-radius: 50px; padding: 14px 25px; background: #253c35; color: white; font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+.upload-area button:hover, #analyseOutfitButton:hover, #changeOutfitButton:hover { transform: translateY(-2px); }
+#analyseOutfitButton, #takePhotoButton { background: #d96c63; }
+.camera-section { width: 100%; margin-top: 25px; text-align: center; }
+#cameraVideo { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 18px; background: #253c35; }
+.camera-buttons { margin-top: 15px; }
+.outfit-preview { text-align: center; padding: 24px; }
+.outfit-preview img { display: block; width: 100%; max-width: 420px; max-height: 430px; height: auto; object-fit: contain; border-radius: 20px; margin: 0 auto 20px; }
+/* AI RESULT */
+.ai-result-section { margin: 0 8% 90px; padding: 55px; background: #253c35; color: white; border-radius: 30px; }
+.ai-result-section h2 { font-size: 42px; margin-bottom: 10px; }
+.ai-intro { max-width: 650px; line-height: 1.6; opacity: .8; }
+#outfitResult { margin-top: 30px; }
+/* ECO CHALLENGE */
+.challenge-section { margin: 0 8% 100px; padding: 55px 65px; display: flex; justify-content: space-between; align-items: center; gap: 40px; background: #857471; border-radius: 30px; }
+.challenge-text h2 { max-width: 600px; font-size: 42px; line-height: 1.1; margin-bottom: 16px; }
+.challenge-text > p:last-child { max-width: 620px; line-height: 1.6; }
+.challenge-icon img {width: 200px; height: 200px; object-fit: contain; }
+/* TABLET */
+@media (max-width: 900px) {
+
+.eco-hero {
+  min-height: 520px;
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 70px;
+  background: linear-gradient(to right, #7e9f94, #c9a7a1);
+}
+
+/* MOBILE */
+@media (max-width: 520px) {
+  .upload-area { padding: 22px; }
+  .section-heading h2 { font-size: 36px; }
+  .challenge-text h2 { font-size: 34px; }
+  .ai-result-section { padding: 30px; }
+  .outfit-buttons { gap: 10px; }
+  .upload-area button, #analyseOutfitButton, #changeOutfitButton { padding: 12px 18px; font-size: 12px; }
+}
