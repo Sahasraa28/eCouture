@@ -17,11 +17,11 @@ const scores = {
 };
 
 const names = {
-  y2k: " Y2K",
-  streetwear: " Streetwear",
-  casual: " Casual",
+  y2k: "Y2K",
+  streetwear: "Streetwear",
+  casual: "Casual",
   chic: "Chic",
-  elegant: " Elegant",
+  elegant: "Elegant",
   sporty: "Sporty",
   minimalist: "Minimalist",
   preppy: "Preppy"
@@ -37,6 +37,14 @@ const descriptions = {
   minimalist: "You prefer simple outfits, clean lines, neutral colours and pieces that work well together.",
   preppy: "You enjoy neat, classic outfits with coordinated colours, structured pieces and timeless details."
 };
+
+
+/* A second style is shown when it scores at least this much (in %).
+   Set it to 101 to always show just one style. */
+const SECOND_STYLE_MIN = 20;
+
+/* Hide the questions until "Start Quiz" is pressed */
+document.getElementById("quizQuestions").style.display = "none";
 
 
 /* START */
@@ -59,11 +67,13 @@ document.addEventListener("click", e => {
 
   answer.classList.add("selected");
 
-  if (current === 0) age = answer.dataset.value;
+  if (current === 0) {
+    age = answer.dataset.value;
+    createQuestions();   // the outfit questions depend on age group
+  }
 
   if (current === 1) {
     gender = answer.dataset.value;
-    createQuestions();
   }
 });
 
@@ -222,7 +232,7 @@ function createQuestions() {
   };
 
   Object.entries(data).forEach(([id, options]) => {
-    addAnswers(id, options[age]);
+    addAnswers(id, options[age] || options.adult);
   });
 }
 
@@ -310,6 +320,7 @@ async function showResult() {
     description || "No personal description provided";
 
   // Show loading screen
+  document.getElementById("intro").style.display = "none";
   document.getElementById("quizQuestions").style.display = "none";
   document.getElementById("result").style.display = "block";
 
@@ -350,84 +361,63 @@ async function showResult() {
     }
 
     // Sort styles from highest percentage to lowest
-    
-// Find the highest-scoring style
-const sorted = Object.entries(profile)
-  .sort((a, b) => b[1] - a[1]);
+    // (only the 8 known styles, in case the AI sends anything extra)
+    const sorted = Object.entries(profile)
+      .filter(([style, percent]) => names[style] && Number(percent) > 0)
+      .map(([style, percent]) => [style, Number(percent)])
+      .sort((a, b) => b[1] - a[1]);
 
-const first = sorted[0];
+    if (!sorted.length) {
+      throw new Error("No style scores were returned");
+    }
 
-// Save only the winning style for Digital Closet
-localStorage.setItem("userStyle", first[0]);
-localStorage.setItem("userStyleDescription", description);
+    const first = sorted[0];
+    const second = sorted[1];
 
-// Remove any previously saved second style
-localStorage.removeItem("userSecondStyle");
-localStorage.removeItem("userSecondStylePercent");
-localStorage.removeItem("userStylePercent");
+    // Show a second style only if it's a real influence
+    const hasSecondStyle = Boolean(second) && second[1] >= SECOND_STYLE_MIN;
 
-// Display ONE winning style
-document.getElementById("styleName").textContent =
-  names[first[0]];
+    // Save the style profile for the Digital Closet and AI Stylist
+    localStorage.setItem("userStyle", first[0]);
+    localStorage.setItem("userStylePercent", first[1]);
+    localStorage.setItem("userStyleDescription", description);
 
-document.getElementById("styleDescriptionResult").textContent =
-  descriptions[first[0]];
+    if (hasSecondStyle) {
+      localStorage.setItem("userSecondStyle", second[0]);
+      localStorage.setItem("userSecondStylePercent", second[1]);
+    } else {
+      localStorage.removeItem("userSecondStyle");
+      localStorage.setItem("userSecondStylePercent", "0");
+    }
 
-// Remove the percentage cards
-document.getElementById("styleCards").innerHTML = "";
+    // Display the style result
+    if (hasSecondStyle) {
+      document.getElementById("styleName").textContent =
+        `${names[first[0]]} × ${names[second[0]]}`;
 
-// Save AI style profile for Digital Closet
+      document.getElementById("styleDescriptionResult").textContent =
+        `${descriptions[first[0]]} Your AI analysis also found an influence of ${names[second[0]]}.`;
+    } else {
+      document.getElementById("styleName").textContent = names[first[0]];
 
-localStorage.setItem("userStyle", first[0]);
-localStorage.setItem("userStylePercent", first[1]);
-localStorage.setItem("userStyleDescription", description);
+      document.getElementById("styleDescriptionResult").textContent =
+        descriptions[first[0]];
+    }
 
-if (hasSecondStyle) {
+    // Show every style that scored more than 0%
+    const cards = document.getElementById("styleCards");
+    cards.innerHTML = "";
 
-  localStorage.setItem("userSecondStyle", second[0]);
-  localStorage.setItem("userSecondStylePercent", second[1]);
+    sorted.forEach(([style, percent]) => {
+      const card = document.createElement("div");
+      card.className = "style-card";
 
-} else {
+      const number = document.createElement("strong");
+      number.textContent = percent + "%";
 
-  localStorage.removeItem("userSecondStyle");
-  localStorage.setItem("userSecondStylePercent", "0");
-
-}
-
-
-// Display style result
-
-if (hasSecondStyle) {
-
-  document.getElementById("styleName").textContent =
-    `${names[first[0]]} × ${names[second[0]]}`;
-
-  document.getElementById("styleDescriptionResult").textContent =
-    `${descriptions[first[0]]} Your AI analysis also found an influence of ${names[second[0]]}.`;
-
-} else {
-
-  document.getElementById("styleName").textContent =
-    names[first[0]];
-
-  document.getElementById("styleDescriptionResult").textContent =
-    descriptions[first[0]];
-
-}
-
-    // Show ALL styles that received more than 0%
-    const styleCards = sorted
-      .filter(style => style[1] > 0)
-      .map(style => `
-        <div class="style-card">
-          <strong>${style[1]}%</strong><br>
-          ${names[style[0]]}
-        </div>
-      `)
-      .join("");
-
-    document.getElementById("styleCards").innerHTML =
-      styleCards;
+      card.append(number, document.createElement("br"), names[style]);
+      cards.appendChild(card);
+    });
 
   } catch (error) {
 
@@ -459,6 +449,7 @@ function restartQuiz() {
     .forEach(a => a.classList.remove("selected"));
 
   document.getElementById("styleDescription").value = "";
+  document.getElementById("styleCards").innerHTML = "";
 
   document.getElementById("result").style.display = "none";
   document.getElementById("intro").style.display = "block";
