@@ -71,9 +71,16 @@
     outline-offset: 3px;
 }
 
-/* smaller laptops and tablets: links go below the logo
-   (8 links need about 1300px to fit on one line) */
-@media (max-width: 1300px) {
+/* smaller laptops: a little less space between links, so they still fit on one line */
+@media (max-width: 1240px) {
+    .navbar nav {
+        gap: 12px 20px;
+    }
+}
+
+/* tablets and phones: links go below the logo
+   (measured: the 8 links need about 1120px to sit beside the logo) */
+@media (max-width: 1140px) {
     .navbar {
         flex-direction: column;
     }
@@ -101,36 +108,60 @@
 }
 
 /* ============================================
-   SHARED FOOTER (privacy link, every page)
+   SHARED FOOTER (same look as the homepage footer)
    ============================================ */
 
 .site-footer {
     box-sizing: border-box;
     width: 90%;
-    margin: 40px auto 30px;
-    padding: 16px 28px;
+    margin: 50px auto 30px;
+    padding: 25px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    background: #e1e1e1;
-    border-radius: 15px;
-    font-family: "Jost", Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #333;
+    gap: 20px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .03);
+    font-family: "DM Sans", "Jost", Arial, sans-serif;
 }
 
-.site-footer a {
-    color: #333;
-    font-weight: 500;
-    text-underline-offset: 4px;
+.site-footer .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
 }
 
-.site-footer a:hover,
-.site-footer a[aria-current="page"] {
+.site-footer .logo-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.site-footer .logo-text {
+    width: 155px;
+    height: auto;
+}
+
+.site-footer .copy {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #6b6b6b;
+    text-align: right;
+}
+
+.site-footer .copy a {
+    color: #333;
+    text-decoration: none;
+}
+
+.site-footer .copy a:hover,
+.site-footer .copy a[aria-current="page"] {
     color: #3f6457;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .site-footer a:focus-visible {
@@ -138,10 +169,24 @@
     outline-offset: 3px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
     .site-footer {
         flex-direction: column;
         text-align: center;
-        padding: 16px 20px;
+    }
+
+    .site-footer .copy {
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .site-footer .logo-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .site-footer .logo-text {
+        width: 130px;
     }
 }
