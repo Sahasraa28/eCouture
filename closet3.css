@@ -4,13 +4,15 @@
 
 body {
   font-family: Arial, sans-serif;
-  margin: 40px;
- background: linear-gradient(to right, #7e9f94, #c9a7a1); 
+  margin: 0;   /* was 40px, which made the navbar narrower and lower than on other pages */
+  background: linear-gradient(to right, #7e9f94, #c9a7a1);
 }
 
+/* Edwardian Script only exists on Windows computers with Office.
+   Pinyon Script (a free Google font) is a close match for everyone else. */
 h1 {
   color: #314640;
-  font-family: "Edwardian Script ITC", cursive;
+  font-family: "Edwardian Script ITC", "Pinyon Script", cursive;
   font-style: italic;
   font-size: 78px;
   margin-top: 0;
@@ -30,59 +32,24 @@ button:hover {
   background: #243833;
 }
 
-
-/* NAVBAR */
-
-.navbar {
-  width: 90%;
-  margin: 25px auto;
-  background: #e1e1e1;
-  border-radius: 15px;
-  padding: 15px 35px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,.08);
+/* visible outline for people using the keyboard */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.upload-option:focus-visible {
+  outline: 3px solid #314640;
+  outline-offset: 3px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.logo-text {
-  width: 155px;
-  height: auto;
-  object-fit: contain;
-}
-
-.navbar nav {
-  display: flex;
-  gap: 30px;
-}
-
-.navbar a {
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.navbar a:hover {
-  color: #8da89f;
-}
+/* NAVBAR: styles now live in navbar.css */
 
 
 /* MAIN */
 
+/* the side spacing that used to come from body { margin: 40px } */
 .main {
+  margin: 0 40px 40px;
   padding: 60px;
   border-radius: 20px;
 }
@@ -179,6 +146,96 @@ button:hover {
 }
 
 
+/* DIGITAL CLOSET GRID */
+
+#clothingContainer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 320px));
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+}
+
+#clothingContainer .card {
+  width: 100%;
+  min-height: 420px;
+  padding: 30px 20px;
+  margin: 0;
+}
+
+#clothingContainer .card .action {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* VIEW BUTTON */
+#clothingContainer .card .action button:not(.delete-clothing-btn) {
+  background: #314640;
+  color: white;
+}
+
+/* DELETE BUTTON (slightly darker red so the white text is readable) */
+#clothingContainer .card .action .delete-clothing-btn {
+  background: #b84c4c;
+  color: white;
+  border: none;
+  margin: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#clothingContainer .card .action .delete-clothing-btn:hover {
+  background: #a83f3f;
+}
+
+
+/* EMPTY DIGITAL CLOSET MESSAGE */
+
+.empty-closet {
+  max-width: 550px;
+  margin: 35px auto;
+  padding: 45px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 20px;
+  color: #314640;
+}
+
+.empty-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.empty-closet h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: bold;
+  color: #304740;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.empty-closet p {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #52675f;
+  line-height: 1.7;
+}
+
+/* show the welcome message only when the closet is empty */
+#clothingContainer:not(:has(.card)) + #noResults {
+  display: block !important;
+}
+
+#clothingContainer:has(.card) + #noResults {
+  display: none !important;
+}
+
+
 /* MODALS */
 
 .modal {
@@ -230,6 +287,10 @@ button:hover {
   gap: 30px;
   align-items: center;
   margin-bottom: 30px;
+  background: rgba(255,255,255,0.55);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(49,70,64,0.08);
 }
 
 .view-header img {
@@ -238,11 +299,19 @@ button:hover {
   object-fit: contain;
   background: white;
   border-radius: 10px;
+  border: 1px solid #e3e3e3;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.07);
 }
 
 .view-info h2 {
+  font-family: Georgia, serif;
+  color: #314640;
   font-size: 35px;
   margin: 0 0 10px;
+}
+
+.view-info p {
+  line-height: 1.6;
 }
 
 .option {
@@ -336,7 +405,11 @@ button:hover {
 }
 
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+}
+
+.upload-form .form-group {
+  margin-bottom: 18px;
 }
 
 .form-group label {
@@ -352,87 +425,40 @@ button:hover {
   border: none;
   border-radius: 8px;
   font-size: 16px;
-  box-sizing: border-box;
   font-family: inherit;
 }
 
+.form-group input {
+  display: block;
+}
+
+/* darker placeholder text so it's readable */
 .form-group input::placeholder {
-  color: #b5b5b5;
+  color: #7a7a7a;
   opacity: 1;
 }
 
-.add-button {
+.add-button,
+.upload-form .add-button {
+  display: block;
   width: 100%;
   padding: 14px;
+  margin-top: 5px;
 }
 
-
-/* MOBILE */
-
-@media(max-width:900px) {
-
-  body {
-    margin: 20px;
-  }
-
-  h1 {
-    font-size: 55px;
-  }
-
-  .navbar {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .navbar nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  .main {
-    padding: 40px 20px;
-  }
-
-  .container {
-    grid-template-columns: 1fr;
-  }
-
-  .top {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .search {
-    width: 100%;
-  }
-
-  .upload-options {
-    grid-template-columns: 1fr;
-  }
-
-  .view-header {
-    flex-direction: column;
-    text-align: center;
-  }
+#addToWardrobe {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
 }
 
-@media(max-width:500px) {
-
-  .logo-icon {
-    width: 50px;
-    height: 50px;
-  }
-
-  .logo-text {
-    width: 130px;
-  }
-}
 
 /* =========================
    AI PERSONAL STYLIST
 ========================= */
 
+/* Jost added as the fallback: it looks like Century Gothic
+   and loads on every device (Century Gothic doesn't) */
 .ai-stylist {
   max-width: 900px;
   margin: 25px auto 40px;
@@ -441,7 +467,7 @@ button:hover {
   border-radius: 20px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
   text-align: center;
-  font-family: "Century Gothic", "Segoe UI", sans-serif;
+  font-family: "Century Gothic", "Jost", "Segoe UI", sans-serif;
 }
 
 .ai-small-title {
@@ -454,8 +480,6 @@ button:hover {
 .ai-stylist-heading h2 {
   font-size: 28px;
   margin: 5px 0 10px;
-
-  /* Keeps the main heading in your original font */
   font-family: Georgia, serif;
 }
 
@@ -482,7 +506,7 @@ button:hover {
   border-radius: 10px;
   border: 1px solid #ccc;
   font-size: 15px;
-  font-family: "Century Gothic", "Segoe UI", sans-serif;
+  font-family: "Century Gothic", "Jost", "Segoe UI", sans-serif;
 }
 
 #aiStyleButton {
@@ -492,7 +516,8 @@ button:hover {
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  font-family: "Century Gothic", "Segoe UI", sans-serif;
+  font-family: "Century Gothic", "Jost", "Segoe UI", sans-serif;
+  transition: transform 0.2s;
 }
 
 #aiStyleButton:hover {
@@ -520,19 +545,18 @@ button:hover {
   text-align: center;
   background: #E6E6E6;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-  font-family: "Century Gothic", "Segoe UI", sans-serif;
+  font-family: "Century Gothic", "Jost", "Segoe UI", sans-serif;
 }
 
 .style-profile h2 {
   margin-bottom: 8px;
-
-  /* Keeps the main heading in your original font */
-  font-family:  Georgia, serif;
+  font-family: Georgia, serif;
 }
 
 .style-profile p {
   margin: 0;
 }
+
 
 /* =====================================================
    E-COUTURE AI TAILOR
@@ -544,33 +568,24 @@ button:hover {
     rgba(255,255,255,0.96),
     rgba(239,244,241,0.96)
   );
-
   border: 1px solid rgba(49,70,64,0.15);
   border-radius: 20px;
-
   padding: 28px;
-
-  box-shadow:
-    0 10px 30px rgba(49,70,64,0.08);
-
+  box-shadow: 0 10px 30px rgba(49,70,64,0.08);
   position: relative;
   overflow: hidden;
 }
 
-
 /* Small AI label */
-
 .garment-doctor > p:first-child {
-  color: #718c83;
+  color: #5f7a71;   /* slightly darker so the small label is readable */
   font-size: 11px !important;
   letter-spacing: 2.5px !important;
   font-weight: 700 !important;
   text-transform: uppercase;
 }
 
-
 /* AI Tailor headings */
-
 .garment-doctor h3 {
   color: #314640;
   font-family: Georgia, serif;
@@ -578,25 +593,18 @@ button:hover {
   margin: 10px 0 18px;
 }
 
-
 /* Analysis text */
-
 .garment-doctor p {
   line-height: 1.6;
   color: #455b54;
 }
 
-
 /* Analysis categories */
-
 .garment-doctor p strong {
   display: inline-block;
-
   color: #314640;
-
   font-size: 11px;
   letter-spacing: 1.5px;
-
   margin-bottom: 4px;
 }
 
@@ -608,44 +616,30 @@ button:hover {
 .tailor-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-
   gap: 12px;
-
   margin-top: 25px;
   padding-top: 22px;
-
   border-top: 1px solid #dde5e1;
 }
-
 
 .tailor-actions button {
   background: #314640;
   color: white;
-
   border: 1px solid #314640;
-
   padding: 13px 10px;
-
   border-radius: 10px;
-
   font-size: 13px;
   font-weight: 700;
-
   letter-spacing: 0.8px;
-
   transition: all 0.25s ease;
 }
 
-
+/* hover keeps a dark background so the white text stays readable */
 .tailor-actions button:hover {
-  background: #8da89f;
-
-  border-color: #8da89f;
-
+  background: #4b675e;
+  border-color: #4b675e;
   transform: translateY(-2px);
-
-  box-shadow:
-    0 6px 15px rgba(49,70,64,0.18);
+  box-shadow: 0 6px 15px rgba(49,70,64,0.18);
 }
 
 
@@ -657,47 +651,30 @@ button:hover {
   margin-top: 18px;
 }
 
-
 .tailor-result {
   background: #f6f1ec;
-
   border: 1px solid rgba(49,70,64,0.12);
-
   border-radius: 16px;
-
   padding: 22px;
-
   color: #314640;
-
   text-align: left;
-
   animation: tailorFade 0.35s ease;
 }
 
-
 .tailor-label {
-  color: #7e9f94 !important;
-
+  color: #5f7a71 !important;
   font-size: 10px !important;
-
   font-weight: 700;
-
   letter-spacing: 2px;
-
   margin-bottom: 8px;
 }
 
-
 .tailor-result h3 {
   font-family: Georgia, serif;
-
   color: #314640;
-
   font-size: 22px;
-
   margin: 6px 0 14px;
 }
-
 
 .tailor-result p {
   line-height: 1.7;
@@ -711,33 +688,21 @@ button:hover {
 
 .tailor-result > button {
   width: 100%;
-
   margin-top: 20px;
-
   padding: 14px 20px;
-
   background: #314640;
-
   color: white;
-
   border-radius: 12px;
-
   font-size: 13px;
   font-weight: 700;
-
   letter-spacing: 1px;
-
   transition: all 0.25s ease;
 }
 
-
 .tailor-result > button:hover {
-  background: #8da89f;
-
+  background: #4b675e;
   transform: translateY(-2px);
-
-  box-shadow:
-    0 7px 18px rgba(49,70,64,0.2);
+  box-shadow: 0 7px 18px rgba(49,70,64,0.2);
 }
 
 
@@ -749,116 +714,25 @@ button:hover {
   margin-top: 20px;
 }
 
-
 #upcycleVisual .tailor-result {
   text-align: center;
-
   background: white;
-
   padding: 25px;
 }
 
-
 #upcycleVisual img {
   display: block;
-
   width: 100% !important;
   max-width: 420px !important;
-
   max-height: 500px;
-
   object-fit: contain;
-
   margin: 20px auto 10px !important;
-
   background: #f6f1ec;
-
   border-radius: 16px !important;
-
   padding: 10px;
-
-  box-shadow:
-    0 10px 25px rgba(49,70,64,0.12);
+  box-shadow: 0 10px 25px rgba(49,70,64,0.12);
 }
 
-
-/* =====================================================
-   VIEW GARMENT MODAL POLISH
-===================================================== */
-
-.view-header {
-  background: rgba(255,255,255,0.55);
-
-  padding: 20px;
-
-  border-radius: 16px;
-
-  border: 1px solid rgba(49,70,64,0.08);
-}
-
-
-.view-header img {
-  border: 1px solid #e3e3e3;
-
-  box-shadow:
-    0 5px 18px rgba(0,0,0,0.07);
-}
-
-
-.view-info h2 {
-  font-family: Georgia, serif;
-
-  color: #314640;
-}
-
-
-.view-info p {
-  line-height: 1.6;
-}
-
-
-/* =====================================================
-   SUBTLE ANIMATION
-===================================================== */
-
-@keyframes tailorFade {
-
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-}
-
-
-/* =====================================================
-   AI TAILOR MOBILE
-===================================================== */
-
-@media(max-width:600px) {
-
-  .garment-doctor {
-    padding: 20px;
-  }
-
-  .tailor-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .tailor-actions button {
-    width: 100%;
-  }
-
-  .tailor-result {
-    padding: 18px;
-  }
-
-}
 
 /* =====================================================
    AI UPCYCLE BEFORE + AFTER
@@ -869,13 +743,11 @@ button:hover {
 }
 
 .preview-intro {
-  color: #6d7f79;
+  color: #5f6f6a;
   margin-bottom: 25px !important;
 }
 
-
 /* BEFORE / AFTER LAYOUT */
-
 .before-after {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -884,9 +756,7 @@ button:hover {
   margin-top: 25px;
 }
 
-
 /* GARMENT */
-
 .garment-preview {
   text-align: center;
 }
@@ -898,22 +768,16 @@ button:hover {
   color: #314640;
 }
 
-
 /* BEFORE / AFTER LABEL */
-
 .preview-tag {
   display: inline-block;
-
   background: #e6e6e6;
   color: #314640;
-
   padding: 6px 13px;
   border-radius: 20px;
-
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
-
   margin-bottom: 12px;
 }
 
@@ -921,57 +785,42 @@ button:hover {
   background: #dde9df;
 }
 
-
 /* IMAGE BOX */
-
 .preview-image-box {
   background: white;
-
   border: 1px solid #e0e5e2;
   border-radius: 16px;
-
   padding: 15px;
-
   height: 300px;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   overflow: hidden;
 }
 
 .preview-image-box img {
   width: 100% !important;
   height: 100% !important;
-
   max-width: none !important;
   max-height: none !important;
-
   object-fit: contain;
-
   margin: 0 !important;
   padding: 0 !important;
-
   border-radius: 10px !important;
   box-shadow: none !important;
 }
 
-
 /* TRANSFORMATION ARROW */
-
 .transformation-arrow {
-  color: #7e9f94;
+  color: #5f7a71;
   text-align: center;
 }
 
 .transformation-arrow span {
   display: block;
-
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
-
   white-space: nowrap;
 }
 
@@ -981,31 +830,22 @@ button:hover {
   margin-top: 5px;
 }
 
-
 /* AI CONCEPT */
-
 .upcycle-concept {
   margin-top: 28px;
-
   background: #eef2ef;
-
   border-left: 4px solid #7e9f94;
   border-radius: 10px;
-
   padding: 18px 20px;
-
   text-align: left;
 }
 
 .upcycle-concept span {
   display: block;
-
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.7px;
-
-  color: #7e9f94;
-
+  color: #5f7a71;
   margin-bottom: 8px;
 }
 
@@ -1014,22 +854,79 @@ button:hover {
   line-height: 1.6;
 }
 
-
 /* DISCLAIMER */
-
 .ai-disclaimer {
   margin-top: 18px !important;
-
   font-size: 11px !important;
-  color: #788984 !important;
-
+  color: #66736f !important;
   text-align: center;
 }
 
 
-/* MOBILE */
+/* =====================================================
+   SUBTLE ANIMATION
+===================================================== */
 
-@media(max-width:650px) {
+@keyframes tailorFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================================================
+   TABLET (900px and below)
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .main {
+    margin: 0 20px 20px;   /* was body { margin: 20px } */
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-size: 55px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  #clothingContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .upload-options {
+    grid-template-columns: 1fr;
+  }
+
+  .view-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* =====================================================
+   SMALL SCREENS (650px and below)
+===================================================== */
+
+@media (max-width: 650px) {
 
   .before-after {
     grid-template-columns: 1fr;
@@ -1046,140 +943,54 @@ button:hover {
   .preview-image-box {
     height: 260px;
   }
-
-/* CLOSE THE EXISTING MOBILE SECTION */
 }
 
-/* DIGITAL CLOSET GRID */
-#clothingContainer {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 320px));
-  justify-content: center;
-  gap: 25px;
-  width: 100%;
-}
 
-#clothingContainer .card {
-  width: 100%;
-  min-height: 420px;
-  padding: 30px 20px;
-  margin: 0;
-}
+/* =====================================================
+   PHONES (600px and below)
+===================================================== */
 
-#clothingContainer .card .action {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin-top: auto;
-  padding-top: 20px;
-}
-
-/* VIEW BUTTON */
-#clothingContainer .card .action button:not(.delete-clothing-btn) {
-  background: #314640;
-  color: white;
-}
-
-/* DELETE BUTTON */
-#clothingContainer .card .action .delete-clothing-btn {
-  background: #c75b5b;
-  color: white;
-  border: none;
-  margin: 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-/* DELETE BUTTON HOVER */
-#clothingContainer .card .action .delete-clothing-btn:hover {
-  background: #a83f3f;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-  #clothingContainer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* MOBILE */
 @media (max-width: 600px) {
+
   #clothingContainer {
     grid-template-columns: 1fr;
   }
 
-  /* EMPTY DIGITAL CLOSET MESSAGE */
+  .garment-doctor {
+    padding: 20px;
+  }
 
-.empty-closet {
-  max-width: 550px;
-  margin: 35px auto;
-  padding: 45px 30px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.65);
-  border-radius: 20px;
-  color: #314640;
-}
+  .tailor-actions {
+    grid-template-columns: 1fr;
+  }
 
-.empty-icon {
-  font-size: 55px;
-  margin-bottom: 15px;
-}
+  .tailor-actions button {
+    width: 100%;
+  }
 
-.empty-closet h2 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  margin-bottom: 12px;
+  .tailor-result {
+    padding: 18px;
+  }
 }
 
-.empty-closet p {
-  font-size: 16px;
-  line-height: 1.6;
-}
-/* Empty closet welcome message */
-#clothingContainer:not(:has(.card)) + #noResults {
-  display: block !important;
-}
 
-#clothingContainer:has(.card) + #noResults {
-  display: none !important;
-}
-  /* EMPTY CLOSET WELCOME MESSAGE */
+/* =====================================================
+   PEOPLE WHO TURN OFF ANIMATIONS
+===================================================== */
 
-.empty-closet h2 {
-  font-family: Georgia, serif !important;
-  font-size: 34px;
-  font-weight: bold;
-  color: #304740;
-  letter-spacing: 0.5px;
-}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 
-.empty-closet p {
-  font-family: Georgia, serif !important;
-  font-size: 18px;
-  font-weight: normal;
-  color: #52675f;
-  line-height: 1.7;
-}
-
-.form-group {
-  margin-bottom: 16px;
-}
-
-.form-group input {
-  display: block;
-}
-
-#addToWardrobe {
-  display: block;
-  width: 100%;
-  margin-top: 16px;
-}
-.upload-form .form-group {
-  margin-bottom: 18px;
-}
-
-.upload-form .add-button {
-  display: block;
-  width: 100%;
-  margin-top: 5px;
+  .card:hover,
+  .upload-option:hover,
+  #aiStyleButton:hover,
+  .tailor-actions button:hover,
+  .tailor-result > button:hover {
+    transform: none;
+  }
 }
