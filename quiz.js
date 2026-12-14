@@ -7,35 +7,44 @@ const questions = document.querySelectorAll(".question");
 
 const scores = {
   y2k: 0,
+  coquette: 0,
+  grunge: 0,
   streetwear: 0,
-  casual: 0,
-  chic: 0,
-  elegant: 0,
-  sporty: 0,
+  oldmoney: 0,
+  cottagecore: 0,
+  darkacademia: 0,
+  boho: 0,
   minimalist: 0,
-  preppy: 0
+  preppy: 0,
+  sporty: 0
 };
 
 const names = {
   y2k: "Y2K",
+  coquette: "Coquette",
+  grunge: "Grunge",
   streetwear: "Streetwear",
-  casual: "Casual",
-  chic: "Chic",
-  elegant: "Elegant",
-  sporty: "Sporty",
+  oldmoney: "Old Money",
+  cottagecore: "Cottagecore",
+  darkacademia: "Dark Academia",
+  boho: "Boho",
   minimalist: "Minimalist",
-  preppy: "Preppy"
+  preppy: "Preppy",
+  sporty: "Sporty"
 };
 
 const descriptions = {
-  y2k: "You love playful, nostalgic outfits with fun details, denim, statement accessories and a confident attitude.",
-  streetwear: "You love relaxed silhouettes, layers, sneakers and outfits that feel effortless and cool.",
-  casual: "You prefer comfortable, practical outfits that are easy to wear while still looking stylish.",
-  chic: "You like polished outfits, clean silhouettes and pieces that always look put-together.",
-  elegant: "You prefer sophisticated, refined outfits with graceful silhouettes, timeless colours and beautiful details.",
-  sporty: "You like comfortable, practical clothing with an active feel and easy-to-wear pieces.",
-  minimalist: "You prefer simple outfits, clean lines, neutral colours and pieces that work well together.",
-  preppy: "You enjoy neat, classic outfits with coordinated colours, structured pieces and timeless details."
+  y2k: "You love playful 2000s fashion: low-rise denim, baby tees, bright colours, a bit of sparkle and fun accessories.",
+  coquette: "You love soft, romantic outfits: bows, lace, pastel pinks, pearls and delicate details.",
+  grunge: "You love a moody, undone look: flannel, ripped denim, band tees, combat boots and dark colours.",
+  streetwear: "You love relaxed silhouettes, oversized layers, cargos, sneakers and outfits that feel effortlessly cool.",
+  oldmoney: "You love quiet luxury: tailored pieces, soft knitwear, loafers and timeless colours like camel, navy and cream.",
+  cottagecore: "You love dreamy, countryside-inspired outfits: florals, linen, cosy cardigans and soft earthy colours.",
+  darkacademia: "You love a bookish, moody look: tweed blazers, turtlenecks, plaid and rich browns and burgundies.",
+  boho: "You love free-spirited outfits: flowy fabrics, earthy tones, prints and layered jewellery.",
+  minimalist: "You love simple outfits, clean lines, neutral colours and pieces that all work well together.",
+  preppy: "You love neat, classic outfits: polos, knit vests, varsity jackets and coordinated colours.",
+  sporty: "You love comfortable, active pieces: tracksuits, leggings, trainers and easy athleisure looks."
 };
 
 
@@ -82,157 +91,135 @@ document.addEventListener("click", e => {
 
 function createQuestions() {
 
-  const data = {
+  // Teens and adults share the same answers; children get kid-friendly ones
+  const child = {
+    outfitAnswers: [
+      ["sporty", "Joggers, sweatshirt & trainers"],
+      ["preppy", "Polo shirt, shorts & sneakers"],
+      ["y2k", "Bright T-shirt, colourful jeans & fun sneakers"],
+      ["cottagecore", "Flowery top or dress with a cardigan"],
+      ["streetwear", "Big hoodie, cargos & high-tops"],
+      ["minimalist", "Plain T-shirt & jeans in simple colours"]
+    ],
 
-    outfitAnswers: {
-      child: [
-        ["casual", "Colourful T-shirt, comfy jeans & sneakers"],
-        ["sporty", " Joggers, sweatshirt & trainers"],
-        ["preppy", " Polo shirt, shorts & sneakers"],
-        ["elegant", " Cardigan, comfortable trousers & flats"]
-      ],
+    accessoryAnswers: [
+      ["sporty", "Sports watch"],
+      ["preppy", "Cap or headband"],
+      ["y2k", "Colourful sunglasses or bracelets"],
+      ["streetwear", "Bucket hat"],
+      ["cottagecore", "Straw hat or flower hair clip"],
+      ["boho", "Beaded friendship bracelets"]
+    ],
 
-      teen: [
-        ["casual", " Straight-leg jeans, T-shirt & sneakers"],
-        ["streetwear", " Oversized hoodie, cargos & sneakers"],
-        ["preppy", "Knit sweater, trousers & loafers"],
-        ["elegant", " Button-up shirt, trousers & loafers"]
-      ],
+    fitAnswers: [
+      ["sporty", "Loose and easy to move in"],
+      ["preppy", "Neat and comfortable"],
+      ["y2k", "Fun and colourful"],
+      ["streetwear", "Big and baggy"],
+      ["minimalist", "Simple and comfy"],
+      ["boho", "Flowy and relaxed"]
+    ],
 
-      adult: [
-        ["y2k", " Baggy jeans, fitted top & chunky sneakers"],
-        ["streetwear", "Oversized hoodie, cargos & sneakers"],
-        ["casual", "Jorts, fitted top & Converse"],
-        ["elegant", " Flowy trousers, structured top & clean shoes"]
-      ]
-    },
+    jacketAnswers: [
+      ["sporty", "Lightweight sports jacket"],
+      ["preppy", "Classic cardigan"],
+      ["streetwear", "Oversized hoodie jacket"],
+      ["y2k", "Colourful denim jacket"],
+      ["cottagecore", "Cosy knitted cardigan"],
+      ["minimalist", "Plain zip-up jacket"]
+    ],
 
-    accessoryAnswers: {
-      child: [
-        ["casual", " Colourful backpack"],
-        ["sporty", "Sports watch"],
-        ["preppy", "Fun hair accessory or cap"],
-        ["y2k", " Colourful bracelet or fun sunglasses"]
-      ],
+    colourAnswers: [
+      ["y2k", "Bright pink, blue & purple"],
+      ["sporty", "Blue, red, black & white"],
+      ["preppy", "Navy, white & light blue"],
+      ["cottagecore", "Soft green, yellow & flowers"],
+      ["minimalist", "White, grey & beige"],
+      ["streetwear", "Black, grey & green"]
+    ],
 
-      teen: [
-        ["streetwear", " Crossbody bag & cap"],
-        ["casual", " Canvas tote bag"],
-        ["preppy", " Simple watch & classic bag"],
-        ["elegant", " Simple necklace or bracelet"]
-      ],
-
-      adult: [
-        ["y2k", " Silver chain belt & statement accessories"],
-        ["streetwear", " Crossbody bag & cap"],
-        ["chic", " Minimal gold jewellery"],
-        ["elegant", " Elegant watch & delicate jewellery"]
-      ]
-    },
-
-    fitAnswers: {
-      child: [
-        ["casual", "Comfortable and relaxed"],
-        ["sporty", "Loose and easy to move in"],
-        ["preppy", "Neat and comfortable"],
-        ["y2k", "Fun and colourful"]
-      ],
-
-      teen: [
-        ["casual", "Relaxed and comfortable"],
-        ["streetwear", "Oversized and loose"],
-        ["preppy", "Neat and classic"],
-        ["elegant", "Clean and structured"]
-      ],
-
-      adult: [
-        ["y2k", "Baggy bottoms + fitted top"],
-        ["streetwear", "Oversized everything"],
-        ["casual", "Relaxed and comfortable"],
-        ["chic", "Structured and fitted"],
-        ["elegant", "Clean and refined"],
-        ["minimalist", "Simple and streamlined"]
-      ]
-    },
-
-    jacketAnswers: {
-      child: [
-        ["casual", "Colourful zip-up jacket"],
-        ["sporty", "Lightweight sports jacket"],
-        ["streetwear", " Oversized sweatshirt jacket"],
-        ["preppy", "Classic cardigan"]
-      ],
-
-      teen: [
-        ["casual", " Denim jacket"],
-        ["streetwear", "Oversized bomber jacket"],
-        ["preppy", " Varsity jacket"],
-        ["elegant", " Structured blazer"]
-      ],
-
-      adult: [
-        ["y2k", " Cropped denim jacket"],
-        ["streetwear", " Oversized leather bomber jacket"],
-        ["chic", " Tailored blazer"],
-        ["elegant", " Classic structured jacket"]
-      ]
-    },
-
-    colourAnswers: {
-      child: [
-        ["y2k", "Bright pink, blue, purple & colourful shades"],
-        ["sporty", " Blue, red, black & white"],
-        ["casual", " Denim, green, blue & yellow"],
-        ["preppy", " Navy, white, light blue & pastel"]
-      ],
-
-      teen: [
-        ["streetwear", "Black, grey & dark green"],
-        ["casual", "Denim, white, beige & blue"],
-        ["preppy", " Navy, white, burgundy & pastel"],
-        ["elegant", "Cream, navy, brown & neutral tones"]
-      ],
-
-      adult: [
-        ["y2k", " Pink, silver, denim & black"],
-        ["streetwear", " Black, grey & dark green"],
-        ["chic", "Cream, beige & white"],
-        ["elegant", " Black, cream, navy & neutral tones"],
-        ["preppy", "Navy, white, burgundy & pastel"],
-        ["minimalist", "White, beige, grey & soft earth tones"]
-      ]
-    },
-
-    priorityAnswers: {
-      child: [
-        ["casual", " Being comfortable"],
-        ["sporty", " Being able to move around easily"],
-        ["y2k", " Wearing fun and colourful clothes"],
-        ["preppy", " Looking neat and put-together"]
-      ],
-
-      teen: [
-        ["streetwear", " Making a statement"],
-        ["casual", " Feeling comfortable"],
-        ["preppy", " Looking neat and coordinated"],
-        ["elegant", " Looking polished"]
-      ],
-
-      adult: [
-        ["y2k", " Looking unique & trendy"],
-        ["streetwear", " Making a statement"],
-        ["casual", " Feeling comfortable"],
-        ["chic", " Looking polished"],
-        ["elegant", " Looking sophisticated"],
-        ["minimalist", " Keeping things simple"],
-        ["sporty", " Being comfortable and active"],
-        ["preppy", "Looking neat and put-together"]
-      ]
-    }
+    priorityAnswers: [
+      ["sporty", "Being able to run and play"],
+      ["y2k", "Wearing fun, bright clothes"],
+      ["preppy", "Looking neat"],
+      ["streetwear", "Looking cool"],
+      ["minimalist", "Feeling comfy"],
+      ["cottagecore", "Wearing pretty patterns"]
+    ]
   };
 
+  const older = {
+    outfitAnswers: [
+      ["y2k", "Low-rise jeans, baby tee & butterfly clips"],
+      ["coquette", "Lace top, skirt with bows & ballet flats"],
+      ["grunge", "Flannel shirt, ripped jeans & combat boots"],
+      ["streetwear", "Oversized hoodie, cargos & chunky sneakers"],
+      ["oldmoney", "Cable-knit jumper, tailored trousers & loafers"],
+      ["darkacademia", "Turtleneck, plaid trousers & tweed blazer"],
+      ["cottagecore", "Floral dress or linen shirt with a cardigan"],
+      ["sporty", "Matching tracksuit & running shoes"]
+    ],
+
+    accessoryAnswers: [
+      ["y2k", "Tinted sunglasses & a mini shoulder bag"],
+      ["coquette", "Hair bows & pearl earrings"],
+      ["grunge", "Chunky silver rings & a chain"],
+      ["streetwear", "Crossbody bag & a cap"],
+      ["oldmoney", "Leather belt & a classic watch"],
+      ["boho", "Layered beaded necklaces & a woven bag"],
+      ["minimalist", "One simple watch, nothing else"],
+      ["preppy", "Headband or a smart tote bag"]
+    ],
+
+    fitAnswers: [
+      ["y2k", "Fitted top + low-rise flared bottoms"],
+      ["coquette", "Soft, delicate and dainty"],
+      ["grunge", "Layered, loose and a bit undone"],
+      ["streetwear", "Oversized everything"],
+      ["oldmoney", "Tailored and polished"],
+      ["boho", "Flowy and relaxed"],
+      ["minimalist", "Clean lines, nothing extra"],
+      ["sporty", "Stretchy and easy to move in"]
+    ],
+
+    jacketAnswers: [
+      ["y2k", "Cropped faux-fur or denim jacket"],
+      ["grunge", "Worn leather jacket or flannel overshirt"],
+      ["streetwear", "Puffer or oversized bomber"],
+      ["oldmoney", "Camel wool coat"],
+      ["darkacademia", "Tweed blazer"],
+      ["cottagecore", "Chunky knitted cardigan"],
+      ["preppy", "Varsity jacket"],
+      ["sporty", "Zip-up track jacket"]
+    ],
+
+    colourAnswers: [
+      ["y2k", "Hot pink, baby blue & silver"],
+      ["coquette", "Blush pink, cream & white"],
+      ["grunge", "Black, charcoal & deep red"],
+      ["oldmoney", "Navy, camel, cream & white"],
+      ["darkacademia", "Brown, burgundy & forest green"],
+      ["cottagecore", "Sage green, butter yellow & florals"],
+      ["boho", "Rust, mustard & earthy tones"],
+      ["minimalist", "White, beige & grey"]
+    ],
+
+    priorityAnswers: [
+      ["y2k", "Being bold and fun"],
+      ["coquette", "Feeling pretty and romantic"],
+      ["grunge", "Looking effortlessly cool"],
+      ["streetwear", "Making a statement"],
+      ["oldmoney", "Looking timeless and elegant"],
+      ["minimalist", "Keeping things simple"],
+      ["sporty", "Comfort and moving freely"],
+      ["preppy", "Looking neat and put-together"]
+    ]
+  };
+
+  const data = age === "child" ? child : older;
+
   Object.entries(data).forEach(([id, options]) => {
-    addAnswers(id, options[age] || options.adult);
+    addAnswers(id, options);
   });
 }
 
@@ -289,9 +276,10 @@ function nextQuestion() {
       return;
     }
 
-   if (selected) {
-  quizAnswers[current] = selected.textContent.trim();
-}
+    // send the answer with the aesthetic it was written for, e.g. "Tweed blazer (darkacademia)"
+    quizAnswers[current] = selected.dataset.style
+      ? `${selected.textContent.trim()} (${selected.dataset.style})`
+      : selected.textContent.trim();
 
     current++;
     showQuestion();
@@ -404,11 +392,12 @@ async function showResult() {
         descriptions[first[0]];
     }
 
-    // Show every style that scored more than 0%
+    // Percentage cards
     const cards = document.getElementById("styleCards");
     cards.innerHTML = "";
 
-    sorted.forEach(([style, percent]) => {
+    // show the top 3 styles at most
+    sorted.slice(0, 3).forEach(([style, percent]) => {
       const card = document.createElement("div");
       card.className = "style-card";
 
