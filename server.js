@@ -9,6 +9,11 @@ const app = express();
 app.use(express.json({ limit: "10mb" }));
 app.use(express.static("."));
 
+/* Old page names now open the EcoScanner page */
+app.get(["/ecotag.html", "/carelabel.html"], (req, res) => {
+  res.redirect(301, "/ecoscanner.html");
+});
+
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY
 });
