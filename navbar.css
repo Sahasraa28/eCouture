@@ -71,8 +71,9 @@
     outline-offset: 3px;
 }
 
-/* tablets */
-@media (max-width: 1000px) {
+/* smaller laptops and tablets: links go below the logo
+   (8 links need about 1300px to fit on one line) */
+@media (max-width: 1300px) {
     .navbar {
         flex-direction: column;
     }
@@ -96,5 +97,51 @@
 @media (prefers-reduced-motion: reduce) {
     .navbar nav a {
         transition: none;
+    }
+}
+
+/* ============================================
+   SHARED FOOTER (privacy link, every page)
+   ============================================ */
+
+.site-footer {
+    box-sizing: border-box;
+    width: 90%;
+    margin: 40px auto 30px;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    background: #e1e1e1;
+    border-radius: 15px;
+    font-family: "Jost", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.site-footer a {
+    color: #333;
+    font-weight: 500;
+    text-underline-offset: 4px;
+}
+
+.site-footer a:hover,
+.site-footer a[aria-current="page"] {
+    color: #3f6457;
+}
+
+.site-footer a:focus-visible {
+    outline: 3px solid #314640;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 20px;
     }
 }
