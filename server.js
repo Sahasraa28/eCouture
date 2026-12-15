@@ -886,9 +886,42 @@ No markdown or extra explanation.
    ECOTAG — AI CARE LABEL READER
 ========================================= */
 
+/* EcoTag: sustainability rating, plus value for money when a price tag was added.
+   Cost per wear is worked out here, not by the AI, so the maths is always right. */
+function ecoTagValue(result, hasPrice, text) {
+  const wears = Math.round(Number(result.expectedWears));
+  const expectedWears = Number.isFinite(wears) && wears > 0 ? Math.max(5, Math.min(500, wears)) : 0;
+
+  const price = Number(result.price);
+  const priceFound = hasPrice && result.priceFound === true && Number.isFinite(price) && price > 0;
+  const currency = text(result.currency).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3) || "AED";
+
+  return {
+    sustainability: ["good", "okay", "poor"].includes(result.sustainability)
+      ? result.sustainability
+      : "okay",
+    sustainabilityReason: text(result.sustainabilityReason),
+    garmentType: text(result.garmentType).slice(0, 40),
+    expectedWears,
+    priceChecked: hasPrice,
+    priceFound,
+    price: priceFound ? Math.round(price * 100) / 100 : 0,
+    currency: priceFound ? currency : "",
+    priceMessage: hasPrice && !priceFound ? text(result.priceMessage) : "",
+    costPerWear: priceFound && expectedWears
+      ? Math.round((price / expectedWears) * 100) / 100
+      : 0,
+    valueVerdict: priceFound && ["worth", "fair", "not-worth"].includes(result.valueVerdict)
+      ? result.valueVerdict
+      : "",
+    valueReason: priceFound ? text(result.valueReason) : "",
+    buyBetterTip: text(result.buyBetterTip)
+  };
+}
+
 app.post("/api/ecotag-analyse", async (req, res) => {
   try {
-    const { image } = req.body;
+    const { image, priceImage } = req.body;
 
     if (!image) {
       return res.status(400).json({
@@ -906,12 +939,29 @@ app.post("/api/ecotag-analyse", async (req, res) => {
       });
     }
 
-    const prompt = `
-You are E-Couture EcoTag, an assistant that reads clothing care labels.
+    /* the price tag photo is optional */
+    const priceMatch = priceImage
+      ? String(priceImage).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/)
+      : null;
 
-Look at the photo of a clothing care label and read:
+    if (priceImage && !priceMatch) {
+      return res.status(400).json({
+        error: "The price tag image format is not supported."
+      });
+    }
+
+    const hasPrice = Boolean(priceMatch);
+
+    const prompt = `
+You are E-Couture EcoTag, an assistant that reads clothing care labels
+and helps people judge whether a piece of clothing is sustainable and worth its price.
+
+PHOTO 1 is a clothing care label. Read:
 1. The fabric composition (materials and percentages).
 2. The care symbols and any written care instructions.
+${hasPrice
+  ? "PHOTO 2 is the price tag of the same piece. Read the price and its currency from it."
+  : "There is no price tag photo, so set every price field to its empty value."}
 
 HOW TO READ THE STANDARD CARE SYMBOLS:
 
@@ -953,6 +1003,40 @@ RULES:
 - Do not recommend buying anything.
 - Do not use Markdown.
 
+SUSTAINABILITY AND VALUE:
+- "sustainability" judges the fabric only, and must be one of:
+  "good" = mostly natural, recycled or long-lasting fibres such as organic cotton,
+           linen, hemp, wool, recycled polyester, Tencel or lyocell
+  "okay" = regular cotton, viscose, or a blend that is half natural
+  "poor" = mostly virgin polyester, nylon, acrylic, or any fabric with elastane
+- "sustainabilityReason" is one or two sentences explaining that rating in simple words.
+- "expectedWears" is a realistic whole number of times this piece can be worn
+  before it wears out, if it is cared for as the label says. Base it on the fabric
+  and on what kind of garment it looks like (for example a thin polyester top
+  about 30, a cotton T-shirt about 50, denim jeans about 150, a wool coat about 300).
+- "garmentType" is what kind of piece this probably is (for example "T-shirt"),
+  or an empty string if you cannot tell.
+- Price fields:
+  "priceFound" is true only if you can clearly read a price on PHOTO 2.
+  "price" is the number only, for example 120. Use 0 if no price was found.
+  "currency" is the currency code, for example "AED". If the tag shows a price
+  with no currency, use "AED".
+  If there is a price tag photo but no readable price, set "priceFound" to false
+  and use "priceMessage" to say how to take a better photo.
+- "valueVerdict" is only for when a price was found, and must be one of:
+  "worth"     = good value: it should last many wears for its price, and the fabric is decent
+  "fair"      = acceptable value, but there are better options
+  "not-worth" = poor value: it will wear out quickly for what it costs, or the fabric is poor
+  Use an empty string if no price was found.
+- "valueReason" is one or two sentences explaining the value verdict, based on how
+  many wears the piece should last for its price. Do not write any cost-per-wear
+  number, because the page works that out and shows it. Use an empty string if no
+  price was found.
+- You do not know real shop prices, so judge value from the fabric quality and how
+  long the piece should last, not by comparing it with other brands.
+- "buyBetterTip" is one short sentence on what to look for next time to buy
+  something more sustainable, based on this fabric.
+
 Return ONLY valid JSON in exactly this format:
 {
   "readable": true,
@@ -971,7 +1055,18 @@ Return ONLY valid JSON in exactly this format:
     "recyclability": "easy",
     "explanation": "One or two sentences about recycling this fabric.",
     "upcycleIdeas": ["", ""]
-  }
+  },
+  "sustainability": "okay",
+  "sustainabilityReason": "",
+  "garmentType": "",
+  "expectedWears": 50,
+  "priceFound": false,
+  "price": 0,
+  "currency": "",
+  "priceMessage": "",
+  "valueVerdict": "",
+  "valueReason": "",
+  "buyBetterTip": ""
 }
 `;
 
@@ -981,12 +1076,19 @@ Return ONLY valid JSON in exactly this format:
         role: "user",
         parts: [
           { text: prompt },
+          { text: "PHOTO 1: care label" },
           {
             inlineData: {
               mimeType: match[1],
               data: match[2]
             }
-          }
+          },
+          ...(hasPrice
+            ? [
+                { text: "PHOTO 2: price tag" },
+                { inlineData: { mimeType: priceMatch[1], data: priceMatch[2] } }
+              ]
+            : [])
         ]
       }],
       config: {
@@ -1040,7 +1142,8 @@ Return ONLY valid JSON in exactly this format:
           : "mixed",
         explanation: text(end.explanation),
         upcycleIdeas: list(end.upcycleIdeas)
-      }
+      },
+      value: ecoTagValue(result, hasPrice, text)
     });
 
   } catch (error) {
