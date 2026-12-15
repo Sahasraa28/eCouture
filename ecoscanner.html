@@ -38,7 +38,7 @@
       <p class="small-title">E-COUTURE ECOSCANNER</p>
       <h1>Scan the tag. <i>Skip the extra.</i></h1>
       <p class="hero-description">
-        <b>EcoTag</b> reads the care label inside your clothes and tells you how to make them last.
+        <b>EcoTag</b> reads the care label inside your clothes and tells you how sustainable they are and how to make them last. Add the price tag too, and it tells you if the piece is worth its price.
         <b>EcoCheck</b> compares something you're about to buy with what's already in your Digital Closet.
       </p>
     </div>
@@ -60,7 +60,7 @@
   <div class="mode-switch" role="tablist" aria-label="Choose a scanner">
     <button type="button" role="tab" id="tab-ecotag" data-mode-button="ecotag" aria-selected="true" aria-controls="scannerPanel">
       <span class="mode-name">EcoTag</span>
-      <span class="mode-hint">Read a care label</span>
+      <span class="mode-hint">Care label + price tag</span>
     </button>
     <button type="button" role="tab" id="tab-ecocheck" data-mode-button="ecocheck" aria-selected="false" aria-controls="scannerPanel" tabindex="-1">
       <span class="mode-name">EcoCheck</span>
@@ -80,6 +80,7 @@
           <li>Use good light and avoid shadows</li>
           <li>Get close, so the label fills the photo</li>
         </ul>
+        <p class="price-note">Got the price tag too? Add it after the label photo, and EcoTag will work out the cost per wear and whether the piece is worth its price.</p>
       </div>
 
       <div data-show="ecocheck">
@@ -132,6 +133,26 @@
 
       <div class="photo-preview" id="photoPreview" hidden>
         <img id="previewImage" alt="Your photo">
+
+        <!-- EcoTag only: optional price tag -->
+        <div class="price-slot" data-show="ecotag">
+          <input type="file" id="priceInput" accept="image/*" hidden>
+
+          <div id="priceEmpty">
+            <p class="price-title">Add the price tag <span>(optional)</span></p>
+            <p class="price-hint">EcoTag will tell you if this piece is worth its price.</p>
+            <button type="button" id="addPriceButton">ADD PRICE TAG</button>
+          </div>
+
+          <div id="priceFilled" class="price-filled" hidden>
+            <img id="priceImage" alt="Your price tag photo">
+            <div>
+              <p class="price-title">Price tag added</p>
+              <button type="button" id="removePriceButton">REMOVE</button>
+            </div>
+          </div>
+        </div>
+
         <div class="scan-buttons">
           <button type="button" id="analyseButton" class="primary">READ MY LABEL</button>
           <button type="button" id="changePhotoButton">CHANGE PHOTO</button>
@@ -145,9 +166,9 @@
   <!-- AI RESULT -->
   <section class="result-section" id="resultSection" hidden>
     <div data-show="ecotag">
-      <p class="small-title">YOUR ECOTAG CARE GUIDE</p>
-      <h2>Your care guide</h2>
-      <p class="ai-intro">AI can misread faded or worn labels. If something looks wrong, check the tag yourself before washing.</p>
+      <p class="small-title">YOUR ECOTAG RESULT</p>
+      <h2>Your EcoTag guide</h2>
+      <p class="ai-intro">AI can misread faded or worn labels. If something looks wrong, check the tag yourself before washing. Wears and cost per wear are estimates based on the fabric.</p>
     </div>
     <div data-show="ecocheck">
       <p class="small-title">YOUR ECOCHECK</p>
