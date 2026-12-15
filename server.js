@@ -1019,8 +1019,10 @@ SUSTAINABILITY AND VALUE:
 - Price fields:
   "priceFound" is true only if you can clearly read a price on PHOTO 2.
   "price" is the number only, for example 120. Use 0 if no price was found.
-  "currency" is the currency code, for example "AED". If the tag shows a price
-  with no currency, use "AED".
+  "currency" is the official 3-letter ISO currency code, for example "AED" for
+  UAE dirham, "USD" for US dollar, "THB" for Thai baht, "INR" for Indian rupee,
+  "BHD" for Bahraini dinar or "GBP" for British pound. Never shorten a currency
+  name into your own code. If the tag shows a price with no currency, use "AED".
   If there is a price tag photo but no readable price, set "priceFound" to false
   and use "priceMessage" to say how to take a better photo.
 - "valueVerdict" is only for when a price was found, and must be one of:
