@@ -819,6 +819,131 @@ input:focus-visible {
   font-size: 13px;
 }
 
+/* saved care label: "More" shows the full EcoTag result */
+.library-list {
+  align-items: start;
+}
+
+.library-item:has(.label-more[open]) {
+  grid-column: 1 / -1;
+}
+
+.label-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 7px 16px;
+  border: 2px solid #253c35;
+  border-radius: 50px;
+  color: #253c35;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.label-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.label-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.label-more[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.label-more summary:hover {
+  background: #253c35;
+  color: white;
+}
+
+.label-more .when-open,
+.label-more[open] .when-closed {
+  display: none;
+}
+
+.label-more[open] .when-open {
+  display: inline;
+}
+
+.label-more-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px 28px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(37, 60, 53, 0.15);
+}
+
+.label-more-body h4 {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  color: #253c35;
+  margin-bottom: 8px;
+}
+
+.label-more-body p,
+.label-more-body li {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.label-more-body p + p,
+.label-more-body .pill + p {
+  margin-top: 6px;
+}
+
+.label-more-body .pill {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.label-more-body ul {
+  padding-left: 18px;
+}
+
+.label-more-body li + li {
+  margin-top: 4px;
+}
+
+.label-more-body .strong {
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.label-more-body .care-list {
+  gap: 8px;
+}
+
+.label-more-body .care-list div {
+  grid-template-columns: 95px 1fr;
+  padding-bottom: 8px;
+  border-bottom-color: rgba(37, 60, 53, 0.12);
+}
+
+.label-more-body .care-list dt {
+  font-weight: 700;
+  font-size: 13px;
+  color: #253c35;
+}
+
+.label-more-body .care-list dd {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.label-more-body > .date {
+  grid-column: 1 / -1;
+}
+
 .library-item .remove {
   align-self: flex-start;
   margin-top: 6px;
