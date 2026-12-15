@@ -468,6 +468,129 @@ input:focus-visible {
 .pill.easy, .pill.gap      { background: #cfe3d6; }
 .pill.mixed, .pill.think   { background: #f3dfb8; }
 .pill.hard, .pill.similar  { background: #efc1bc; }
+.pill.good, .pill.worth       { background: #cfe3d6; }
+.pill.okay, .pill.fair        { background: #f3dfb8; }
+.pill.poor, .pill.not-worth   { background: #efc1bc; }
+
+/* ECOTAG: optional price tag, under the label photo */
+.price-slot {
+  max-width: 420px;
+  margin: 0 auto 20px;
+  padding: 18px 20px;
+  border: 2px dashed rgba(37, 60, 53, 0.3);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.price-title {
+  font-weight: 700;
+  color: #253c35;
+}
+
+.price-title span {
+  font-weight: 400;
+  color: #3f5049;
+}
+
+.price-hint {
+  margin: 4px 0 12px;
+  color: #3f5049;
+  font-size: 14px;
+}
+
+#addPriceButton,
+#removePriceButton {
+  border: 2px solid #253c35;
+  border-radius: 50px;
+  padding: 10px 20px;
+  background: transparent;
+  color: #253c35;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#addPriceButton:hover,
+#removePriceButton:hover {
+  background: #253c35;
+  color: white;
+}
+
+.price-filled {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.photo-preview .price-filled img {
+  width: 84px;
+  height: 84px;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.price-filled .price-title {
+  margin-bottom: 8px;
+}
+
+.price-note {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+/* ECOTAG: sustainability and value verdict, top of the result */
+.value-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.value-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.value-stats div {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.value-stats dt {
+  font-size: 13px;
+  color: #d5e4dc;
+  margin-bottom: 4px;
+}
+
+.value-stats dd {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.value-card p + p {
+  margin-top: 10px;
+}
+
+.value-note {
+  color: #d5e4dc;
+  font-size: 14px;
+}
+
+.value-tip {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
 
 /* ECOCHECK: verdict banner */
 .verdict {
