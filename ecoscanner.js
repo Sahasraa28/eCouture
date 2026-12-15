@@ -1,6 +1,6 @@
 /* =========================================
    ECOSCANNER — E-COUTURE
-   EcoTag:   photo of a care label → care guide
+   EcoTag:   photo of a care label (+ optional price tag) → sustainability, value and care guide
    EcoCheck: photo of a piece you might buy → "do I need this?"
 ========================================= */
 
@@ -40,6 +40,7 @@ const cameraCanvas = $("cameraCanvas");
 
 let mode = "ecotag";
 let photo = null;
+let pricePhoto = null;   // EcoTag only, optional
 let cameraStream = null;
 let careGuide = null;
 let check = null;
@@ -225,6 +226,7 @@ function showPreview() {
 function resetScanner() {
   stopCamera();
   photo = null;
+  clearPricePhoto();
   input.value = "";
   previewImage.removeAttribute("src");
   preview.hidden = true;
@@ -325,6 +327,53 @@ $("changePhotoButton").addEventListener("click", resetScanner);
 
 
 /* =========================================
+   ECOTAG: OPTIONAL PRICE TAG PHOTO
+   (on phones the picker also offers the camera)
+========================================= */
+
+const priceInput = $("priceInput");
+
+function clearPricePhoto() {
+  pricePhoto = null;
+  priceInput.value = "";
+  $("priceImage").removeAttribute("src");
+  $("priceFilled").hidden = true;
+  $("priceEmpty").hidden = false;
+}
+
+$("addPriceButton").addEventListener("click", () => priceInput.click());
+
+priceInput.addEventListener("change", () => {
+  const file = priceInput.files && priceInput.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    setStatus("Please choose an image file for the price tag.", true);
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = async () => {
+    pricePhoto = await shrinkImage(reader.result);
+    $("priceImage").src = pricePhoto;
+    $("priceEmpty").hidden = true;
+    $("priceFilled").hidden = false;
+    setStatus("");
+  };
+
+  reader.onerror = () => setStatus("Could not read the price tag photo. Please try another one.", true);
+
+  reader.readAsDataURL(file);
+});
+
+$("removePriceButton").addEventListener("click", () => {
+  clearPricePhoto();
+  $("addPriceButton").focus();
+});
+
+
+/* =========================================
    SEND THE PHOTO TO THE AI
 ========================================= */
 
@@ -337,9 +386,13 @@ analyseButton.addEventListener("click", async () => {
   const current = mode;
   const settings = MODES[current];
 
+  const withPrice = current === "ecotag" && Boolean(pricePhoto);
+
   analyseButton.disabled = true;
   analyseButton.textContent = settings.busyButton;
-  setStatus(settings.busyStatus);
+  setStatus(withPrice
+    ? "EcoTag is reading your label and price tag. This takes a few seconds."
+    : settings.busyStatus);
 
   const body = current === "ecocheck"
     ? {
@@ -348,7 +401,9 @@ analyseButton.addEventListener("click", async () => {
           id, name, category, condition: condition || ""
         }))
       }
-    : { image: photo };
+    : withPrice
+      ? { image: photo, priceImage: pricePhoto }
+      : { image: photo };
 
   try {
     const response = await fetch(settings.endpoint, {
@@ -427,7 +482,25 @@ function cleanCareGuide(data) {
   const care = data.care && typeof data.care === "object" ? data.care : {};
   const end = data.endOfLife && typeof data.endOfLife === "object" ? data.endOfLife : {};
 
+  const v = data.value && typeof data.value === "object" ? data.value : {};
+  const num = value => (Number.isFinite(Number(value)) ? Number(value) : 0);
+
   return {
+    value: {
+      sustainability: ["good", "okay", "poor"].includes(v.sustainability) ? v.sustainability : "okay",
+      sustainabilityReason: text(v.sustainabilityReason),
+      garmentType: text(v.garmentType),
+      expectedWears: Math.round(num(v.expectedWears)),
+      priceChecked: v.priceChecked === true,
+      priceFound: v.priceFound === true && num(v.price) > 0,
+      price: num(v.price),
+      currency: text(v.currency) || "AED",
+      priceMessage: text(v.priceMessage),
+      costPerWear: num(v.costPerWear),
+      valueVerdict: ["worth", "fair", "not-worth"].includes(v.valueVerdict) ? v.valueVerdict : "",
+      valueReason: text(v.valueReason),
+      buyBetterTip: text(v.buyBetterTip)
+    },
     readable: data.readable !== false && (fabrics.length > 0 || Object.values(care).some(text)),
     message: text(data.message),
     fabrics,
@@ -446,6 +519,71 @@ function cleanCareGuide(data) {
       upcycleIdeas: list(end.upcycleIdeas)
     }
   };
+}
+
+const sustainLabels = {
+  good: { pill: "Sustainable", headline: "A sustainable choice." },
+  okay: { pill: "Okay", headline: "An okay choice for the planet." },
+  poor: { pill: "Not very sustainable", headline: "Not a very sustainable fabric." }
+};
+
+const valueLabels = {
+  worth: { pill: "Worth it", headline: "Worth the price." },
+  fair: { pill: "Fair value", headline: "Fair value, but you can do better." },
+  "not-worth": { pill: "Not worth it", headline: "Not worth the price." }
+};
+
+function money(amount, currency) {
+  const digits = amount < 10 ? 2 : 0;
+  return currency + " " + amount.toLocaleString("en", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  });
+}
+
+/* the verdict at the top: sustainability, plus value for money when a price was read */
+function buildValueCard(v) {
+  const hasValue = v.priceFound && v.valueVerdict;
+  const card = el("div", "verdict value-card");
+
+  const pills = el("div", "value-pills");
+  pills.append(el("span", "pill " + v.sustainability, sustainLabels[v.sustainability].pill));
+  if (hasValue) pills.append(el("span", "pill " + v.valueVerdict, valueLabels[v.valueVerdict].pill));
+  card.append(pills);
+
+  card.append(el("h3", null, hasValue
+    ? valueLabels[v.valueVerdict].headline
+    : sustainLabels[v.sustainability].headline));
+
+  const stats = el("dl", "value-stats");
+  const stat = (label, value) => {
+    const box = el("div");
+    box.append(el("dt", null, label), el("dd", null, value));
+    stats.append(box);
+  };
+
+  if (v.priceFound) stat("Price", money(v.price, v.currency));
+  if (v.expectedWears) stat("Should last about", v.expectedWears + " wears");
+  if (v.priceFound && v.costPerWear) stat("Cost per wear", money(v.costPerWear, v.currency));
+  if (stats.children.length) card.append(stats);
+
+  if (v.sustainabilityReason) card.append(el("p", null, v.sustainabilityReason));
+  if (hasValue && v.valueReason) card.append(el("p", null, v.valueReason));
+
+  if (v.priceChecked && !v.priceFound) {
+    card.append(el("p", "value-note", v.priceMessage ||
+      "We couldn't read a price on the price tag photo, so there's no value verdict this time. Try a closer, brighter photo of the price."));
+  } else if (!v.priceChecked) {
+    card.append(el("p", "value-note", "Add the price tag next time to see the cost per wear and whether it's worth its price."));
+  }
+
+  if (v.buyBetterTip) {
+    const tip = el("p", "value-tip");
+    tip.append(el("b", null, "Next time: "), document.createTextNode(v.buyBetterTip));
+    card.append(tip);
+  }
+
+  return card;
 }
 
 const recycleLabels = {
@@ -541,7 +679,7 @@ function renderCareGuide() {
   }
 
   grid.append(fabricBlock, washBlock, tipsBlock, endBlock);
-  result.append(grid, buildSaveBlock(guide));
+  result.append(buildValueCard(guide.value), grid, buildSaveBlock(guide));
 }
 
 function buildSaveBlock(guide) {
@@ -592,7 +730,12 @@ function buildSaveBlock(guide) {
       fabrics: guide.fabrics,
       care: guide.care,
       tips: guide.tips,
-      recyclability: guide.endOfLife.recyclability
+      recyclability: guide.endOfLife.recyclability,
+      sustainability: guide.value.sustainability,
+      price: guide.value.priceFound ? money(guide.value.price, guide.value.currency) : "",
+      costPerWear: guide.value.priceFound && guide.value.costPerWear
+        ? money(guide.value.costPerWear, guide.value.currency)
+        : ""
     });
 
     if (!write(careKey, labels)) {
@@ -631,6 +774,12 @@ function renderSavedLabels() {
     const card = el("article", "library-item");
     card.append(el("h3", null, label.name || "Unnamed piece"));
     card.append(el("p", "strong", fabricLine(label.fabrics)));
+    if (sustainLabels[label.sustainability]) {
+      card.append(el("span", "pill " + label.sustainability, sustainLabels[label.sustainability].pill));
+    }
+    if (label.price) {
+      card.append(el("p", null, "Price: " + label.price + (label.costPerWear ? " · " + label.costPerWear + " per wear" : "")));
+    }
     if (label.care?.washing) card.append(el("p", null, "Washing: " + label.care.washing));
     if (label.care?.drying) card.append(el("p", null, "Drying: " + label.care.drying));
 
