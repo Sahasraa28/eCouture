@@ -141,7 +141,7 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
 .camera-icon { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: #dfe9e4; border-radius: 50%; margin-bottom: 20px; }
 .camera-icon img { width: 42px; height: 42px; object-fit: contain; }
 .upload-area h3 { font-size: 28px; margin-bottom: 10px; }
-.upload-area p { color: #667770; margin-bottom: 22px; }
+.upload-area p { color: #3f5049; margin-bottom: 22px; }
 .outfit-buttons, .camera-buttons { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
 .upload-area button, #analyseOutfitButton, #changeOutfitButton { border: none; border-radius: 50px; padding: 14px 25px; background: #253c35; color: white; font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
 .upload-area button:hover, #analyseOutfitButton:hover, #changeOutfitButton:hover { transform: translateY(-2px); }
@@ -161,25 +161,69 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
 .challenge-text h2 { max-width: 600px; font-size: 42px; line-height: 1.1; margin-bottom: 16px; }
 .challenge-text > p:last-child { max-width: 620px; line-height: 1.6; }
 .challenge-icon img {width: 200px; height: 200px; object-fit: contain; }
-/* TABLET */
+/* TABLET AND PHONE: one column, so nothing gets squeezed */
 @media (max-width: 900px) {
+  .eco-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 40px 6% 20px;
+    gap: 25px;
+  }
 
-.eco-hero {
-  min-height: 520px;
-  padding: 80px 8%;
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  align-items: center;
-  gap: 70px;
-  background: linear-gradient(to right, #7e9f94, #c9a7a1);
+  .streak-card {
+    max-width: none;
+  }
+
+  .checkin-section {
+    grid-template-columns: 1fr;
+    padding: 20px 6% 60px;
+    gap: 25px;
+  }
+
+  .ai-result-section {
+    margin: 0 6% 60px;
+    padding: 40px 30px;
+  }
+
+  .challenge-section {
+    margin: 0 6% 60px;
+    padding: 40px 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .challenge-icon {
+    align-self: center;
+  }
+
+  .challenge-icon img {
+    width: 140px;
+    height: 140px;
+  }
 }
 
-/* MOBILE */
+/* PHONES */
 @media (max-width: 520px) {
-  .upload-area { padding: 22px; }
-  .section-heading h2 { font-size: 36px; }
-  .challenge-text h2 { font-size: 34px; }
-  .ai-result-section { padding: 30px; }
+  .eco-hero { padding: 30px 5% 15px; }
+  .checkin-section { padding: 15px 5% 50px; }
+  .ai-result-section,
+  .challenge-section { margin-left: 5%; margin-right: 5%; }
+
+  .hero-text,
+  .section-heading { padding: 30px 24px; }
+
+  .hero-description { font-size: 16px; }
+
+  .streak-card { padding: 30px 20px; }
+  #streakNumber { font-size: 68px; }
+
+  .upload-area { padding: 22px; min-height: 300px; }
+  .section-heading h2 { font-size: 34px; }
+  .challenge-text h2 { font-size: 30px; }
+  .ai-result-section { padding: 30px 22px; }
+  .ai-result-section h2 { font-size: 32px; }
+  .challenge-section { padding: 32px 24px; }
   .outfit-buttons { gap: 10px; }
   .upload-area button, #analyseOutfitButton, #changeOutfitButton { padding: 12px 18px; font-size: 12px; }
 }
