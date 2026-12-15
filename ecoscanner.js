@@ -735,7 +735,8 @@ function buildSaveBlock(guide) {
       price: guide.value.priceFound ? money(guide.value.price, guide.value.currency) : "",
       costPerWear: guide.value.priceFound && guide.value.costPerWear
         ? money(guide.value.costPerWear, guide.value.currency)
-        : ""
+        : "",
+      guide   // the full result, for the "More" view
     });
 
     if (!write(careKey, labels)) {
@@ -757,6 +758,101 @@ function buildSaveBlock(guide) {
 function fabricLine(fabrics) {
   if (!Array.isArray(fabrics) || !fabrics.length) return "Fabric not listed";
   return fabrics.map(f => (f.percent ? f.percent + "% " : "") + f.material).join(", ");
+}
+
+/* "More" on a saved care label: the full EcoTag result.
+   Labels saved before this was added only have the basics, so show what they have. */
+function buildLabelMore(label) {
+  const g = label.guide && typeof label.guide === "object" ? label.guide : {};
+  const v = g.value && typeof g.value === "object" ? g.value : null;
+  const care = g.care || label.care || {};
+  const tips = list(g.tips || label.tips);
+  const end = g.endOfLife || { recyclability: label.recyclability };
+
+  const details = el("details", "label-more");
+  const summary = el("summary");
+  summary.append(el("span", "when-closed", "More"), el("span", "when-open", "Less"));
+  details.append(summary);
+
+  const body = el("div", "label-more-body");
+  const section = (title, ...children) => {
+    const parts = children.filter(Boolean);
+    if (!parts.length) return;
+    const box = el("section");
+    box.append(el("h4", null, title), ...parts);
+    body.append(box);
+  };
+  const bullets = items => {
+    if (!items.length) return null;
+    const ul = el("ul");
+    items.forEach(item => ul.append(el("li", null, item)));
+    return ul;
+  };
+  const para = value => (text(value) ? el("p", null, text(value)) : null);
+
+  if (v) {
+    section("Sustainability", para(v.sustainabilityReason));
+
+    if (v.priceFound) {
+      const facts = [
+        v.price ? "Price: " + money(v.price, v.currency) : "",
+        v.expectedWears ? "Should last about " + v.expectedWears + " wears" : "",
+        v.costPerWear ? "Cost per wear: " + money(v.costPerWear, v.currency) : ""
+      ].filter(Boolean).join(" · ");
+      section(
+        "Value for money",
+        valueLabels[v.valueVerdict] ? el("span", "pill " + v.valueVerdict, valueLabels[v.valueVerdict].pill) : null,
+        para(facts),
+        para(v.valueReason)
+      );
+    } else if (v.expectedWears) {
+      section("How long it lasts", para("Should last about " + v.expectedWears + " wears."));
+    }
+  }
+
+  section("What it's made of", para(g.fabricSummary));
+
+  const careRows = [
+    ["Washing", care.washing],
+    ["Drying", care.drying],
+    ["Ironing", care.ironing],
+    ["Bleach", care.bleach],
+    ["Dry cleaning", care.dryCleaning]
+  ].filter(([, value]) => text(value));
+  if (careRows.length) {
+    const dl = el("dl", "care-list");
+    careRows.forEach(([name, value]) => {
+      const line = el("div");
+      line.append(el("dt", null, name), el("dd", null, text(value)));
+      dl.append(line);
+    });
+    section("How to wash it", dl);
+  }
+
+  section("Make it last", bullets(tips));
+
+  const recycle = recycleLabels[end.recyclability];
+  const ideas = list(end.upcycleIdeas);
+  let ideasBox = null;
+  if (ideas.length) {
+    ideasBox = el("div");
+    ideasBox.append(el("p", "strong", "Upcycle ideas"), bullets(ideas));
+  }
+  section(
+    "When it's worn out",
+    recycle ? el("span", "pill " + end.recyclability, recycle) : null,
+    para(end.explanation),
+    ideasBox
+  );
+
+  if (v && v.buyBetterTip) section("Next time", para(v.buyBetterTip));
+
+  if (!label.guide) {
+    body.append(el("p", "date", "This label was saved before EcoTag showed the full guide. Scan it again to see everything."));
+  }
+
+  details.append(body);
+  return details;
 }
 
 function renderSavedLabels() {
@@ -785,6 +881,8 @@ function renderSavedLabels() {
 
     const date = formatDate(label.savedOn);
     if (date) card.append(el("p", "date", "Saved " + date));
+
+    card.append(buildLabelMore(label));
 
     const remove = button("remove", "Remove", () => {
       write(careKey, savedLabels().filter(item => item.id !== label.id));
