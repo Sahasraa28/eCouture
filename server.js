@@ -1210,15 +1210,27 @@ YOUR TASK:
    (for example "Black cropped denim jacket").
 2. Find up to 3 items in the inventory that do the same job or give a
    similar look. Only use IDs that exist in the inventory.
-3. Suggest up to 3 outfits the user can ALREADY make with inventory items
-   that give a look close to the new item. Name the inventory items in
-   each outfit. Never include the new item in these outfits.
+3. RECREATE IT WITH WHAT THEY OWN, so they can get the look without buying:
+   a) "looks": up to 2 ways to recreate the look of the new item by
+      combining or styling pieces from the inventory. Name the inventory
+      pieces in each one and say how to wear them (for example tucked in,
+      layered, belted, sleeves rolled). Never include the new item.
+   b) "diy": one simple do-it-yourself idea to turn something they own into
+      something similar to the new item.
+      "from" is the piece to start with: an inventory item if one fits,
+      otherwise a common piece most people have, such as "an old T-shirt".
+      "steps" are 2 to 4 short steps using simple methods anyone can do at
+      home: cutting, knotting, tying, folding, cuffing, simple hand sewing,
+      fabric paint or patches. Nothing that needs special machines.
+      "difficulty" is "easy" or "medium".
+      If nothing sensible can be made from clothes, set "from" to an empty
+      string and "steps" to an empty list.
 4. Choose a verdict:
    "similar" = the user already owns something that does the same job
    "think"   = they own something partly similar, or it's hard to tell
    "gap"     = nothing in their closet does this job
    If the inventory is empty, the verdict must be "think", and
-   "similar" and "outfits" must be empty lists.
+   "similar" and "looks" must be empty lists (the DIY idea still applies).
 5. Write a summary of one or two sentences explaining the verdict.
 6. Give 3 short questions or tips to think about before buying, for example
    whether they will wear it at least 30 times, whether it goes with
@@ -1241,7 +1253,8 @@ Return ONLY valid JSON in exactly this format:
   "similar": [
     { "id": "exact inventory ID", "reason": "Why it is similar" }
   ],
-  "outfits": ["", ""],
+  "looks": ["", ""],
+  "diy": { "from": "", "steps": ["", "", ""], "difficulty": "easy" },
   "tips": ["", "", ""]
 }
 `;
@@ -1305,7 +1318,14 @@ Return ONLY valid JSON in exactly this format:
       verdict,
       summary: text(result.summary),
       similar,
-      outfits: emptyCloset ? [] : list(result.outfits, 3),
+      recreate: {
+        looks: emptyCloset ? [] : list(result.looks, 2),
+        diy: {
+          from: text(result.diy && result.diy.from).slice(0, 80),
+          steps: list(result.diy && result.diy.steps, 4),
+          difficulty: result.diy && result.diy.difficulty === "medium" ? "medium" : "easy"
+        }
+      },
       tips: list(result.tips, 3)
     });
 
