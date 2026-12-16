@@ -932,7 +932,14 @@ function cleanCheck(data) {
     verdict: verdicts[data.verdict] ? data.verdict : "think",
     summary: text(data.summary),
     similar,
-    outfits: list(data.outfits),
+    recreate: {
+      looks: list(data.recreate && data.recreate.looks),
+      diy: {
+        from: text(data.recreate && data.recreate.diy && data.recreate.diy.from),
+        steps: list(data.recreate && data.recreate.diy && data.recreate.diy.steps),
+        difficulty: data.recreate && data.recreate.diy && data.recreate.diy.difficulty === "medium" ? "medium" : "easy"
+      }
+    },
     tips: list(data.tips),
     closetSize: closet.size
   };
@@ -986,18 +993,39 @@ function renderCheck() {
     owned.append(el("p", "muted", "Nothing very similar in your Digital Closet."));
   }
 
-  /* OUTFITS YOU CAN ALREADY MAKE */
-  const outfits = el("div", "result-block");
-  outfits.append(el("h3", null, "Outfits you can already make"));
-  if (c.outfits.length) {
+  /* RECREATE IT: GET THE LOOK FROM YOUR CLOSET */
+  const looks = el("div", "result-block");
+  looks.append(el("h3", null, "Get the look from your closet"));
+  if (c.recreate.looks.length) {
     const ul = el("ul");
-    c.outfits.forEach(outfit => ul.append(el("li", null, outfit)));
-    outfits.append(ul);
+    c.recreate.looks.forEach(look => ul.append(el("li", null, look)));
+    looks.append(ul);
+  } else if (c.closetSize === 0) {
+    looks.append(el("p", "muted", "Add your clothes to your Digital Closet and EcoCheck will show you how to recreate looks like this from them."));
   } else {
-    outfits.append(el("p", "muted", "Add more pieces to your Digital Closet and EcoCheck will suggest outfits from them."));
+    looks.append(el("p", "muted", "Nothing in your Digital Closet gives this look yet. Try the DIY idea below."));
   }
 
-  grid.append(owned, outfits);
+  grid.append(owned, looks);
+
+  /* RECREATE IT: MAKE IT YOURSELF */
+  const diy = c.recreate.diy;
+  if (diy.from && diy.steps.length) {
+    const make = el("div", "result-block wide diy-block");
+    const head = el("div", "diy-head");
+    head.append(
+      el("h3", null, "Make it yourself"),
+      el("span", "pill " + (diy.difficulty === "medium" ? "mixed" : "easy"), diy.difficulty === "medium" ? "Medium" : "Easy")
+    );
+    make.append(head);
+    const start = el("p");
+    start.append(el("b", null, "Start with: "), document.createTextNode(diy.from));
+    make.append(start);
+    const ol = el("ol");
+    diy.steps.forEach(step => ol.append(el("li", null, step)));
+    make.append(ol);
+    grid.append(make);
+  }
 
   /* QUESTIONS / TIPS */
   if (c.tips.length) {
