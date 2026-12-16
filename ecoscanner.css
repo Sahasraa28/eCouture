@@ -1016,3 +1016,19 @@ input:focus-visible {
   * { transition: none !important; scroll-behavior: auto !important; }
   .scan-buttons button:hover { transform: none; }
 }
+
+/* EcoCheck: make it yourself */
+.diy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.diy-head h3 { margin: 0; }
+.diy-block ol {
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+.diy-block ol li + li { margin-top: 6px; }
+.diy-block > p { margin-top: 10px; }
