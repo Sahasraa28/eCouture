@@ -188,7 +188,7 @@ function createQuestions() {
     ],
     jacketAnswers: [
       ["y2k", "Racing-style jacket", "Retro leather jacket"],
-      ["grunge", "Big checked shirt", "Worn leather jacket"],
+      ["grunge", "checked shirt", "Worn leather jacket"],
       ["streetwear", "Puffer jacket", "Bomber jacket"],
       ["oldmoney", "Neat zip sweater", "Long beige coat"],
       ["darkacademia", "Checked blazer", "Wool blazer"],
@@ -208,13 +208,13 @@ function createQuestions() {
     ],
     priorityAnswers: [
       ["y2k", "Having fun with it", "Standing out"],
-      ["grunge", "Looking cool", "Not looking like I tried too hard"],
+      ["grunge", "Looking cool", "Not putting much effort"],
       ["streetwear", "Showing my personality", "Being on trend"],
       ["oldmoney", "Looking neat", "Looking classy"],
       ["darkacademia", "Looking smart", "Looking thoughtful and sharp"],
       ["minimalist", "Getting ready fast", "Keeping it simple"],
-      ["sporty", "Being comfy all day", "Comfort on busy days"],
-      ["preppy", "Looking good for school", "Looking put together"]
+      ["sporty", "Looking comfortable", "Being polished"],
+      ["preppy", "Making a statement", "Looking put together"]
     ]
   };
 
