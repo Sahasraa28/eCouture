@@ -33,9 +33,15 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
 
 .hero-text h1 {
   max-width: 100%;
-  font-size: clamp(37px, 4.2vw, 63px);
+  font-family: 'Limelight', serif;
+  font-size: clamp(32px, 3.6vw, 52px);
   line-height: 1.12;
   font-weight: 400;
+}
+
+.hero-text h1 i {
+  font-style: normal;
+}
 }
 
 
@@ -121,7 +127,9 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
 }
 
 .section-heading h2 {
-  font-size: clamp(36px, 3.5vw, 48px);
+  font-family: 'Limelight', serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.8vw, 38px);
   line-height: 1.08;
   margin-bottom: 20px;
 }
@@ -205,28 +213,6 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
 }
 
 /* PHONES */
-@media (max-width: 520px) {
-  .eco-hero { padding: 30px 5% 15px; }
-  .checkin-section { padding: 15px 5% 50px; }
-  .ai-result-section,
-  .challenge-section { margin-left: 5%; margin-right: 5%; }
-
-  .hero-text,
-  .section-heading { padding: 30px 24px; }
-
-  .hero-description { font-size: 16px; }
-
-  .streak-card { padding: 30px 20px; }
-  #streakNumber { font-size: 68px; }
-
-  .upload-area { padding: 22px; min-height: 300px; }
-  .section-heading h2 { font-size: 34px; }
-  .challenge-text h2 { font-size: 30px; }
-  .ai-result-section { padding: 30px 22px; }
-  .ai-result-section h2 { font-size: 32px; }
-  .challenge-section { padding: 32px 24px; }
-  .outfit-buttons { gap: 10px; }
-  .upload-area button, #analyseOutfitButton, #changeOutfitButton { padding: 12px 18px; font-size: 12px; }
 }
 .section-heading h2 {
   font-family: 'Limelight', serif;
