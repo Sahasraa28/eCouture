@@ -234,12 +234,3 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
   font-weight: 400;
   font-size: clamp(28px, 2.8vw, 38px);
 }
-
-.hero-text h1 {
-  font-family: 'Limelight', serif;
-  font-size: clamp(32px, 3.6vw, 52px);
-}
-
-.hero-text h1 i {
-  font-style: normal;
-}
