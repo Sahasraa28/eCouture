@@ -94,7 +94,7 @@ function createQuestions() {
 
   const female = {
     outfitAnswers: [
-      ["y2k", "Low jeans and a tiny tee", "Flared jeans and a fitted top"],
+      ["y2k", "Low rise jeans and a tiny tee", "Flared jeans and a fitted top"],
       ["coquette", "Skirt with bows and flat shoes", "Lace top and a soft skirt"],
       ["grunge", "Ripped jeans and a checked shirt", "Black jeans, band tee and boots"],
       ["streetwear", "Big hoodie and cargo pants", "Big jacket, cargos and sneakers"],
@@ -146,12 +146,12 @@ function createQuestions() {
     priorityAnswers: [
       ["y2k", "Having fun with it", "Standing out"],
       ["coquette", "Feeling cute", "Feeling pretty"],
-      ["grunge", "Looking cool", "Not looking like I tried too hard"],
+      ["grunge", "Looking cool", "Not putting much effort"],
       ["streetwear", "Showing my personality", "Being on trend"],
       ["oldmoney", "Looking neat", "Looking classy"],
       ["minimalist", "Getting ready fast", "Keeping it simple"],
-      ["sporty", "Being comfy all day", "Comfort on busy days"],
-      ["preppy", "Looking good for school", "Looking put together"]
+      ["sporty", "Being comfy all day", "Looking polished"],
+      ["preppy", "Making a statement", "Looking put together"]
     ]
   };
 
