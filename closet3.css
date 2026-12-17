@@ -1013,14 +1013,10 @@ body > h1 {
   .tailor-actions button:hover,
   .tailor-result > button:hover {
     transform: none;
-  }
-h2 {
-  font-family: 'Limelight', serif !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
+.ai-stylist-heading h2 {
+  font-family: 'Limelight', serif;
 }
 
-h2 span {
-  font-family: inherit !important;
-  font-style: normal !important;
+.ai-stylist-heading h2 b {
+  font-weight: 400;
 }
