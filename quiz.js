@@ -92,194 +92,167 @@ document.addEventListener("click", e => {
 
 function createQuestions() {
 
-  // Answers depend on the style collection chosen in question 2
   const female = {
     outfitAnswers: [
-      ["y2k", "Low-rise jeans, baby tee & butterfly clips"],
-      ["coquette", "Lace top, skirt with bows & ballet flats"],
-      ["grunge", "Flannel shirt, ripped jeans & combat boots"],
-      ["streetwear", "Oversized hoodie, cargos & chunky sneakers"],
-      ["oldmoney", "Cable-knit jumper, tailored trousers & loafers"],
-      ["darkacademia", "Turtleneck, plaid trousers & tweed blazer"],
-      ["cottagecore", "Floral dress or linen shirt with a cardigan"],
-      ["sporty", "Matching tracksuit & running shoes"]
+      ["y2k", "Low jeans and a tiny tee", "Flared jeans and a fitted top"],
+      ["coquette", "Skirt with bows and flat shoes", "Lace top and a soft skirt"],
+      ["grunge", "Ripped jeans and a checked shirt", "Black jeans, band tee and boots"],
+      ["streetwear", "Big hoodie and cargo pants", "Big jacket, cargos and sneakers"],
+      ["oldmoney", "Knit sweater and neat pants", "Smart trousers and loafers"],
+      ["darkacademia", "Turtleneck and plaid skirt", "Turtleneck and a blazer"],
+      ["cottagecore", "Flowery dress and cardigan", "Long flowery dress"],
+      ["sporty", "Tracksuit and sneakers", "Leggings, zip top and sneakers"]
     ],
-
     accessoryAnswers: [
-      ["y2k", "Tinted sunglasses & a mini shoulder bag"],
-      ["coquette", "Hair bows & pearl earrings"],
-      ["grunge", "Chunky silver rings & a chain"],
-      ["streetwear", "Crossbody bag & a cap"],
-      ["oldmoney", "Leather belt & a classic watch"],
-      ["boho", "Layered beaded necklaces & a woven bag"],
-      ["minimalist", "One simple watch, nothing else"],
-      ["preppy", "Headband or a smart tote bag"]
+      ["y2k", "Butterfly clips", "Coloured sunglasses"],
+      ["coquette", "Hair bows", "Pearl earrings"],
+      ["grunge", "Chunky rings", "Silver chains"],
+      ["streetwear", "A cap", "A crossbody bag"],
+      ["oldmoney", "A simple headband", "A classic watch"],
+      ["boho", "Friendship bracelets", "Layered necklaces"],
+      ["minimalist", "Small stud earrings", "One thin chain"],
+      ["preppy", "A neat backpack", "A smart tote bag"]
     ],
-
     fitAnswers: [
-      ["y2k", "Fitted top + low-rise flared bottoms"],
-      ["coquette", "Soft, delicate and dainty"],
-      ["grunge", "Layered, loose and a bit undone"],
-      ["streetwear", "Oversized everything"],
-      ["oldmoney", "Tailored and polished"],
-      ["boho", "Flowy and relaxed"],
-      ["minimalist", "Clean lines, nothing extra"],
-      ["sporty", "Stretchy and easy to move in"]
+      ["y2k", "Small top, wide pants", "Fitted top, flared pants"],
+      ["coquette", "Cute and girly", "Soft and pretty"],
+      ["grunge", "Loose and a bit messy", "Relaxed layers"],
+      ["streetwear", "Everything oversized", "Roomy but put together"],
+      ["oldmoney", "Neat and tidy", "Well fitted and smart"],
+      ["boho", "Loose and swishy", "Flowy and relaxed"],
+      ["minimalist", "Plain and simple", "Clean and simple"],
+      ["sporty", "Stretchy and comfy", "Easy to move in"]
     ],
-
     jacketAnswers: [
-      ["y2k", "Cropped faux-fur or denim jacket"],
-      ["grunge", "Worn leather jacket or flannel overshirt"],
-      ["streetwear", "Puffer or oversized bomber"],
-      ["oldmoney", "Camel wool coat"],
-      ["darkacademia", "Tweed blazer"],
-      ["cottagecore", "Chunky knitted cardigan"],
-      ["preppy", "Varsity jacket"],
-      ["sporty", "Zip-up track jacket"]
+      ["y2k", "Short denim jacket", "Short fluffy jacket"],
+      ["grunge", "Big checked shirt", "Leather jacket"],
+      ["streetwear", "Puffer jacket", "Bomber jacket"],
+      ["oldmoney", "Neat buttoned cardigan", "Long beige coat"],
+      ["darkacademia", "Checked blazer", "Wool blazer"],
+      ["cottagecore", "Soft knit cardigan", "Long knit cardigan"],
+      ["preppy", "College-style jacket", "Short trench coat"],
+      ["sporty", "Zip-up hoodie", "Track jacket"]
     ],
-
     colourAnswers: [
-      ["y2k", "Hot pink, baby blue & silver"],
-      ["coquette", "Blush pink, cream & white"],
-      ["grunge", "Black, charcoal & deep red"],
-      ["oldmoney", "Navy, camel, cream & white"],
-      ["darkacademia", "Brown, burgundy & forest green"],
-      ["cottagecore", "Sage green, butter yellow & florals"],
-      ["boho", "Rust, mustard & earthy tones"],
-      ["minimalist", "White, beige & grey"]
+      ["y2k", "Bright pink and baby blue", "Pink and silver"],
+      ["coquette", "Light pink and white", "Soft pink and cream"],
+      ["grunge", "Black and red", "Black and dark grey"],
+      ["oldmoney", "Navy and white", "Navy, beige and cream"],
+      ["darkacademia", "Brown and dark green", "Brown and wine red"],
+      ["cottagecore", "Light green and yellow", "Sage green and cream"],
+      ["boho", "Orange and yellow", "Warm earthy colours"],
+      ["minimalist", "White and grey", "White, black and beige"]
     ],
-
     priorityAnswers: [
-      ["y2k", "Being bold and fun"],
-      ["coquette", "Feeling pretty and romantic"],
-      ["grunge", "Looking effortlessly cool"],
-      ["streetwear", "Making a statement"],
-      ["oldmoney", "Looking timeless and elegant"],
-      ["minimalist", "Keeping things simple"],
-      ["sporty", "Comfort and moving freely"],
-      ["preppy", "Looking neat and put-together"]
+      ["y2k", "Having fun with it", "Standing out"],
+      ["coquette", "Feeling cute", "Feeling pretty"],
+      ["grunge", "Looking cool", "Not looking like I tried too hard"],
+      ["streetwear", "Showing my personality", "Being on trend"],
+      ["oldmoney", "Looking neat", "Looking classy"],
+      ["minimalist", "Getting ready fast", "Keeping it simple"],
+      ["sporty", "Being comfy all day", "Comfort on busy days"],
+      ["preppy", "Looking good for school", "Looking put together"]
     ]
   };
 
   const male = {
     outfitAnswers: [
-      ["y2k", "Baggy jeans, graphic tee & chunky trainers"],
-      ["grunge", "Flannel shirt, ripped jeans & combat boots"],
-      ["streetwear", "Oversized hoodie, cargos & chunky sneakers"],
-      ["oldmoney", "Cable-knit jumper, chinos & loafers"],
-      ["darkacademia", "Turtleneck, wool trousers & tweed blazer"],
-      ["boho", "Linen shirt, relaxed trousers & sandals"],
-      ["preppy", "Polo shirt, chinos & white sneakers"],
-      ["sporty", "Matching tracksuit & running shoes"]
+      ["y2k", "Baggy jeans and a printed tee", "Loose jeans and a retro tee"],
+      ["grunge", "Ripped jeans and a checked shirt", "Black jeans, band tee and boots"],
+      ["streetwear", "Big hoodie and cargo pants", "Loose tee, cargos and sneakers"],
+      ["oldmoney", "Sweater and neat pants", "Shirt, chinos and loafers"],
+      ["darkacademia", "Turtleneck and dark pants", "Turtleneck and a blazer"],
+      ["boho", "Loose shirt and sandals", "Linen shirt and relaxed pants"],
+      ["preppy", "Polo shirt and white sneakers", "Polo shirt and chinos"],
+      ["sporty", "Tracksuit and sneakers", "Gym top and joggers"]
     ],
-
     accessoryAnswers: [
-      ["y2k", "Tinted sunglasses & a bucket hat"],
-      ["grunge", "Chunky silver rings & a wallet chain"],
-      ["streetwear", "Crossbody bag & a cap"],
-      ["oldmoney", "Leather belt & a classic watch"],
-      ["darkacademia", "Leather satchel & round glasses"],
-      ["boho", "Beaded bracelets & a woven bag"],
-      ["minimalist", "One simple watch, nothing else"],
-      ["sporty", "Sports watch & a gym bag"]
+      ["y2k", "A bucket hat", "Coloured sunglasses"],
+      ["grunge", "A chain on your jeans", "Silver rings"],
+      ["streetwear", "A cap", "A crossbody bag"],
+      ["oldmoney", "A simple belt", "A classic watch"],
+      ["darkacademia", "Round glasses", "A leather bag"],
+      ["boho", "Friendship bracelets", "Beaded bracelets"],
+      ["minimalist", "A plain watch", "One thin chain"],
+      ["sporty", "A sports watch", "A gym bag"]
     ],
-
     fitAnswers: [
-      ["y2k", "Baggy bottoms + fitted tee"],
-      ["grunge", "Layered, loose and a bit undone"],
-      ["streetwear", "Oversized everything"],
-      ["oldmoney", "Tailored and polished"],
-      ["darkacademia", "Smart layers: shirt, knit & blazer"],
-      ["boho", "Flowy and relaxed"],
-      ["minimalist", "Clean lines, nothing extra"],
-      ["sporty", "Stretchy and easy to move in"]
+      ["y2k", "Baggy pants, small tee", "Wide pants, fitted tee"],
+      ["grunge", "Loose and a bit messy", "Relaxed layers"],
+      ["streetwear", "Everything oversized", "Roomy but put together"],
+      ["oldmoney", "Neat and tidy", "Well fitted and smart"],
+      ["darkacademia", "Shirt under a sweater", "Smart layers"],
+      ["boho", "Loose and airy", "Relaxed and flowy"],
+      ["minimalist", "Plain and simple", "Clean and simple"],
+      ["sporty", "Stretchy and comfy", "Easy to move in"]
     ],
-
     jacketAnswers: [
-      ["y2k", "Retro racing jacket"],
-      ["grunge", "Worn leather jacket or flannel overshirt"],
-      ["streetwear", "Puffer or oversized bomber"],
-      ["oldmoney", "Camel wool overcoat"],
-      ["darkacademia", "Tweed blazer"],
-      ["cottagecore", "Chunky knitted cardigan"],
-      ["preppy", "Varsity jacket"],
-      ["sporty", "Zip-up track jacket"]
+      ["y2k", "Racing-style jacket", "Retro leather jacket"],
+      ["grunge", "Big checked shirt", "Worn leather jacket"],
+      ["streetwear", "Puffer jacket", "Bomber jacket"],
+      ["oldmoney", "Neat zip sweater", "Long beige coat"],
+      ["darkacademia", "Checked blazer", "Wool blazer"],
+      ["cottagecore", "Soft knit cardigan", "Thick wool cardigan"],
+      ["preppy", "College-style jacket", "Light smart jacket"],
+      ["sporty", "Zip-up hoodie", "Track jacket"]
     ],
-
     colourAnswers: [
-      ["y2k", "Bright blue, silver & bold graphics"],
-      ["grunge", "Black, charcoal & deep red"],
-      ["streetwear", "Black, grey & olive"],
-      ["oldmoney", "Navy, camel, cream & white"],
-      ["darkacademia", "Brown, burgundy & forest green"],
-      ["cottagecore", "Sage green, cream & earthy browns"],
-      ["boho", "Rust, mustard & earthy tones"],
-      ["minimalist", "White, beige & grey"]
+      ["y2k", "Bright blue and silver", "Blue with bold prints"],
+      ["grunge", "Black and red", "Black and dark grey"],
+      ["streetwear", "Black and white", "Black, grey and olive"],
+      ["oldmoney", "Navy and white", "Navy, beige and cream"],
+      ["darkacademia", "Brown and dark green", "Brown and wine red"],
+      ["cottagecore", "Light green and cream", "Sage green and brown"],
+      ["boho", "Orange and yellow", "Warm earthy colours"],
+      ["minimalist", "White and grey", "White, black and beige"]
     ],
-
     priorityAnswers: [
-      ["y2k", "Being bold and fun"],
-      ["grunge", "Looking effortlessly cool"],
-      ["streetwear", "Making a statement"],
-      ["oldmoney", "Looking timeless and classy"],
-      ["darkacademia", "Looking smart and thoughtful"],
-      ["minimalist", "Keeping things simple"],
-      ["sporty", "Comfort and moving freely"],
-      ["preppy", "Looking neat and put-together"]
+      ["y2k", "Having fun with it", "Standing out"],
+      ["grunge", "Looking cool", "Not looking like I tried too hard"],
+      ["streetwear", "Showing my personality", "Being on trend"],
+      ["oldmoney", "Looking neat", "Looking classy"],
+      ["darkacademia", "Looking smart", "Looking thoughtful and sharp"],
+      ["minimalist", "Getting ready fast", "Keeping it simple"],
+      ["sporty", "Being comfy all day", "Comfort on busy days"],
+      ["preppy", "Looking good for school", "Looking put together"]
     ]
   };
 
-  // Gender-neutral: its own outfits, accessories and priorities;
-  // fit, jackets and colours are the same as the female collection
   const neutral = {
     outfitAnswers: [
-      ["y2k", "Baggy jeans, baby tee & chunky trainers"],
-      ["coquette", "Soft pastel knit with ribbon details & loafers"],
-      ["grunge", "Flannel shirt, ripped jeans & combat boots"],
-      ["streetwear", "Oversized hoodie, cargos & chunky sneakers"],
-      ["oldmoney", "Cable-knit jumper, tailored trousers & loafers"],
-      ["darkacademia", "Turtleneck, plaid trousers & tweed blazer"],
-      ["cottagecore", "Linen shirt, cardigan & wide-leg trousers"],
-      ["sporty", "Matching tracksuit & running shoes"]
+      ["y2k", "Baggy jeans and a small tee", "Loose jeans and a retro tee"],
+      ["coquette", "Pastel sweater with ribbons", "Soft knit and light pants"],
+      ["grunge", "Ripped jeans and a checked shirt", "Black jeans and boots"],
+      ["streetwear", "Big hoodie and cargo pants", "Loose tee and cargos"],
+      ["oldmoney", "Knit sweater and neat pants", "Smart trousers and loafers"],
+      ["darkacademia", "Turtleneck and dark pants", "Turtleneck and a blazer"],
+      ["cottagecore", "Cardigan and wide pants", "Linen shirt and wide pants"],
+      ["sporty", "Tracksuit and sneakers", "Joggers and a zip top"]
     ],
-
     accessoryAnswers: [
-      ["y2k", "Tinted sunglasses & a mini shoulder bag"],
-      ["coquette", "Ribbon hair clip & pearl details"],
-      ["grunge", "Chunky silver rings & a chain"],
-      ["streetwear", "Crossbody bag & a cap"],
-      ["oldmoney", "Leather belt & a classic watch"],
-      ["boho", "Layered beaded jewellery & a woven bag"],
-      ["minimalist", "One simple watch, nothing else"],
-      ["preppy", "Smart tote bag or a headband"]
+      ["y2k", "Coloured sunglasses", "A mini shoulder bag"],
+      ["coquette", "A ribbon clip", "A pearl necklace"],
+      ["grunge", "Chunky rings", "Silver chains"],
+      ["streetwear", "A cap", "A crossbody bag"],
+      ["oldmoney", "A simple belt", "A classic watch"],
+      ["boho", "Friendship bracelets", "Beaded jewellery"],
+      ["minimalist", "A plain watch", "One thin chain"],
+      ["preppy", "A neat backpack", "A smart tote bag"]
     ],
-
     fitAnswers: female.fitAnswers,
-
-    jacketAnswers: female.jacketAnswers,
-
+    jacketAnswers: male.jacketAnswers,
     colourAnswers: female.colourAnswers,
-
-    priorityAnswers: [
-      ["y2k", "Being bold and fun"],
-      ["coquette", "Feeling soft and romantic"],
-      ["grunge", "Looking effortlessly cool"],
-      ["streetwear", "Making a statement"],
-      ["oldmoney", "Looking timeless and elegant"],
-      ["minimalist", "Keeping things simple"],
-      ["sporty", "Comfort and moving freely"],
-      ["preppy", "Looking neat and put-together"]
-    ]
+    priorityAnswers: female.priorityAnswers
   };
 
   const sets = { female, male, neutral };
   const data = sets[gender] || neutral;
+  const words = age === "adult" ? 2 : 1;
 
   Object.entries(data).forEach(([id, options]) => {
-    addAnswers(id, options);
+    addAnswers(id, options.map(option => [option[0], option[words]]));
   });
 }
-
 
 /* ADD ANSWERS */
 
