@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Limelight&display=swap');
 /* E-COUTURE OUTFIT CHECK-IN — CLEAN STYLES */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "DM Sans", sans-serif; background: linear-gradient(to right, #7e9f94, #c9a7a1); color: #253c35; }
@@ -226,4 +227,11 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
   .challenge-section { padding: 32px 24px; }
   .outfit-buttons { gap: 10px; }
   .upload-area button, #analyseOutfitButton, #changeOutfitButton { padding: 12px 18px; font-size: 12px; }
+}
+.What-are-you-wearing-today-heading h2 {
+  font-family: 'Limelight', serif;
+}
+
+.What-are-you-wearing-today-heading h2 b {
+  font-weight: 400;
 }
