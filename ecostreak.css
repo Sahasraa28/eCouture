@@ -1,4 +1,4 @@
-Here's the whole `ecostreak.html` with the bigger gap. Replace everything in your file with this:
+Here's the whole `ecostreak.html` with the italic fix:
 
 ```html
 <!DOCTYPE html>
@@ -40,7 +40,7 @@ Here's the whole `ecostreak.html` with the bigger gap. Replace everything in you
       <div class="hero-text">
         <p class="small-title">E-COUTURE OUTFIT CHECK-IN</p>
         <h1 style="font-family: 'Playfair Display', serif;">Make repeating outfits <i style="font-style: italic !important;">worth repeating.</i></h1>
-        <p class="hero-description" style="margin-top: 36px;">Turn sustainable fashion into a daily habit. Rediscover your wardrobe, rewear your favourite pieces, and make every outfit count.</p>
+        <p class="hero-description">Turn sustainable fashion into a daily habit. Rediscover your wardrobe, rewear your favourite pieces, and make every outfit count.</p>
       </div>
       
 <div class="streak-card">
