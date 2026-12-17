@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Limelight&display=swap');
 /* E-COUTURE ECOSCANNER
    Two modes: EcoTag (care labels) and EcoCheck (do I need this?)
    Same look as the EcoStreak page */
@@ -1032,3 +1033,8 @@ input:focus-visible {
 }
 .diy-block ol li + li { margin-top: 6px; }
 .diy-block > p { margin-top: 10px; }
+.section-heading h2,
+.library-section h2 {
+  font-family: 'Limelight', serif;
+  font-weight: 400;
+}
