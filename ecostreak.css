@@ -228,10 +228,7 @@ h1, h2, h3 { font-family: "Playfair Display", serif; }
   .outfit-buttons { gap: 10px; }
   .upload-area button, #analyseOutfitButton, #changeOutfitButton { padding: 12px 18px; font-size: 12px; }
 }
-.What-are-you-wearing-today-heading h2 {
+.section-heading h2 {
   font-family: 'Limelight', serif;
-}
-
-.What-are-you-wearing-today-heading h2 b {
   font-weight: 400;
 }
